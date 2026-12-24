@@ -74,9 +74,9 @@ PRODUCTS = [
         "description_ar": "بوبلين قطن مكوي، قصة عادية، كُم بأزرار. القميص اللي بتلبسه في المقابلات والأفراح.",
     },
     {
-        "slug": "camel-wool-coat",
-        "name_en": "Camel Wool Coat",
-        "name_ar": "بالطو صوف كامل",
+        "slug": "black-wool-coat",
+        "name_en": "Black Wool Coat",
+        "name_ar": "بالطو صوف أسود",
         "category": "clothing",
         "price": "2450.00",
         "compare_price": "2900.00",
@@ -85,8 +85,8 @@ PRODUCTS = [
         "rating": "4.8",
         "reviews": 9,
         "is_featured": True,
-        "image_file": "wool-coat-brown.jpg",
-        "description_en": "Single-breasted wool blend coat in camel, below the knee, with two flap pockets and a full lining.",
+        "image_file": "wool-coat-black.jpg",
+        "description_en": "Single-breasted wool blend coat in black, below the knee, with two flap pockets and a full lining.",
         "description_ar": "بالطو صوف مخلوط بلون الكامل، صف أزرار واحد، تحت الركبة، بجيبين وبطانة كاملة.",
     },
     {
