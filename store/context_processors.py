@@ -1,7 +1,4 @@
-"""Values every template can rely on, without any view having to pass them.
-
-Registered in `config/settings/base.py`; Django runs it for every page.
-"""
+"""STORE details and the cart count, available in every template."""
 
 from django.conf import settings
 
@@ -9,7 +6,6 @@ from .cart import Cart
 
 
 def storefront(request) -> dict:
-    """The shop's name and contact details, and how many pieces are in the cart."""
     cart = Cart(request)
     return {
         "STORE": {

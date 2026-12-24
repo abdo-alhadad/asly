@@ -1,8 +1,4 @@
-"""PostgreSQL, and nothing else.
-
-Either one `DATABASE_URL` (what Neon and Supabase give you) or the separate
-`POSTGRES_*` values. There is no SQLite fallback in this project.
-"""
+"""PostgreSQL only: one DATABASE_URL, or the separate POSTGRES_* values."""
 
 from urllib.parse import unquote, urlparse
 

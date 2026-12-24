@@ -1,5 +1,3 @@
-"""Tracking: the right number and phone, a wrong phone, and no phone at all."""
-
 from decimal import Decimal
 
 from django.test import TestCase

@@ -35,7 +35,6 @@
       <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
     </div>
 
-    {# The four steps, with everything up to the current one marked as done. #}
     <ol class="steps">
       {% for step in order.STATUS_CHOICES|slice:":4" %}
         <li class="{% if forloop.counter0 <= order.status_index %}is-done{% endif %}">

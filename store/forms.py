@@ -9,7 +9,6 @@ EGYPTIAN_MOBILE = re.compile(r"^0?1[0-9]{9}$")
 
 
 def clean_phone_number(value: str) -> str:
-    """Drop the spaces and dashes people type, and check the number looks Egyptian."""
     phone = value.strip().replace(" ", "").replace("-", "")
     if not EGYPTIAN_MOBILE.match(phone):
         raise forms.ValidationError("Enter an Egyptian mobile number, like 01019018111.")
@@ -17,8 +16,6 @@ def clean_phone_number(value: str) -> str:
 
 
 class CheckoutForm(forms.Form):
-    """Name, mobile, city and address: everything the courier needs."""
-
     customer_name = forms.CharField(
         max_length=120,
         label="Full name",
@@ -53,8 +50,6 @@ class CheckoutForm(forms.Form):
 
 
 class TrackForm(forms.Form):
-    """The order number plus the mobile number it was placed with."""
-
     number = forms.CharField(
         max_length=20,
         label="Order number",

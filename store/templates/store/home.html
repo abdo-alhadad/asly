@@ -2,7 +2,6 @@
 {% load static %}
 
 {% block content %}
-{# The three-slide hero. Arrows, dots and the auto-advance live in site.js. #}
 <section class="hero">
   <div class="wrap hero-track" id="heroTrack">
     {% for slide in slides %}
@@ -29,7 +28,6 @@
   </div>
 </section>
 
-{# The five category tiles, each with how many pieces it holds. #}
 <section class="cat-strip">
   <div class="wrap">
     <div class="cat-grid">
@@ -46,7 +44,6 @@
   </div>
 </section>
 
-{# Our Collection: eight pieces, the featured ones first. #}
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -64,7 +61,6 @@
   </div>
 </section>
 
-{# The four promises: delivery, returns, sizes. #}
 <section class="values">
   <div class="wrap values-grid">
     {% for value in values %}

@@ -1,5 +1,3 @@
-"""The money rules: when delivery is charged, and what the total comes to."""
-
 from decimal import Decimal
 
 from django.test import TestCase

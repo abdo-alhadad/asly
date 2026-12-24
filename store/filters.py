@@ -1,8 +1,4 @@
-"""The collection page filters, read once from the address bar.
-
-The sidebar keeps everything in the query string (`?cat=denim&origin=eg&min=500`),
-so a filtered page can be linked, bookmarked and reloaded without losing it.
-"""
+"""The collection page filters, read from the query string."""
 
 from dataclasses import dataclass
 from decimal import Decimal
@@ -14,8 +10,6 @@ from .pricing import parse_price
 
 @dataclass(frozen=True)
 class ShopFilters:
-    """What the customer ticked in the sidebar."""
-
     categories: tuple[str, ...] = ()
     origins: tuple[str, ...] = ()
     min_price: Decimal | None = None
@@ -25,7 +19,6 @@ class ShopFilters:
 
     @classmethod
     def from_request(cls, request) -> "ShopFilters":
-        """Read every filter out of the query string in one go."""
         return cls(
             categories=tuple(slug for slug in request.GET.getlist("cat") if slug),
             origins=tuple(origin for origin in request.GET.getlist("origin") if origin),
@@ -36,7 +29,6 @@ class ShopFilters:
         )
 
     def apply(self, products: QuerySet) -> QuerySet:
-        """Narrow the queryset down to the pieces that pass every ticked filter."""
         if self.categories:
             products = products.filter(category__slug__in=self.categories)
         if self.origins:

@@ -1,15 +1,4 @@
-"""The starting catalogue: five categories, 67 pieces.
-
-Each category file lists its pieces as plain tuples; `fields.py` gives the
-column order. `brand` is the label on the card, `origin` says whether the piece
-is Egyptian ("eg") or imported, and `image_file` names a photo in
-store/static/store/img/products/ that `manage.py seed` copies into MEDIA_ROOT so
-the owner can replace it from the admin later.
-
-Every photo is real photography (Pexels, free licence), cropped 4:5 on a neutral
-studio background, and shows the piece it is captioned as. Flat lay, hanger and
-mannequin shots are preferred; the few model shots are fully clothed.
-"""
+"""The starting catalogue: 67 pieces, one file per category. Photos are local."""
 
 from .accessories import ROWS as ACCESSORY_ROWS
 from .categories import APPAREL, CATEGORIES, DENIM_SIZES, ONE, ORIGINS, SHOE_SIZES

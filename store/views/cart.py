@@ -1,5 +1,3 @@
-"""The cart: look at it, add a piece, change a quantity, remove a line."""
-
 from django.contrib import messages
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
@@ -15,14 +13,12 @@ QUANTITY_FIELD_PREFIX = "qty-"
 
 
 def cart_detail(request):
-    """The cart page: every line, plus the money summary."""
     cart = Cart(request)
     return render(request, "store/cart.html", {"lines": cart.items(), **totals(cart.subtotal)})
 
 
 @require_POST
 def cart_add(request):
-    """Add a piece (and a size) to the cart, then go back where the customer was."""
     cart = Cart(request)
     product = get_object_or_404(Product, id=request.POST.get("product_id"))
     size = request.POST.get("size", "").strip()
@@ -41,7 +37,6 @@ def cart_add(request):
 
 @require_POST
 def cart_update(request):
-    """Save every quantity box that was changed."""
     cart = Cart(request)
     for field_name in list(request.POST.keys()):
         if not field_name.startswith(QUANTITY_FIELD_PREFIX):
@@ -57,6 +52,5 @@ def cart_update(request):
 
 @require_POST
 def cart_remove(request):
-    """Drop one line from the cart."""
     Cart(request).remove(request.POST.get("key", ""))
     return redirect("store:cart")

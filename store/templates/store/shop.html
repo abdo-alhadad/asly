@@ -14,7 +14,6 @@
   </div>
 </section>
 
-{# One form for the whole page: the sidebar, the sort menu and the pager all submit it. #}
 <form method="get" action="{% url 'store:shop' %}" class="wrap shop-layout" id="filtersForm">
   {% include "store/partials/shop_filters.html" %}
 

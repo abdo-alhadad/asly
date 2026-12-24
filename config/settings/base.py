@@ -1,8 +1,4 @@
-"""Django itself: apps, middleware, templates, static files, logging.
-
-Everything that differs between a laptop and a live server is read from the
-environment, so this file holds no secrets.
-"""
+"""Django itself: apps, middleware, templates, static files, logging."""
 
 from .env import BASE_DIR, env, env_bool, env_list
 

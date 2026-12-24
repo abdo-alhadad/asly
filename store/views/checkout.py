@@ -1,5 +1,3 @@
-"""Checkout: turn the cart into an order, then show the customer its number."""
-
 from django.conf import settings
 from django.contrib import messages
 from django.db import transaction
@@ -10,15 +8,14 @@ from ..forms import CheckoutForm
 from ..models import Order, OrderItem
 from ..pricing import totals
 
-# Orders are numbered ASLY-1000, ASLY-1001 ... The database id gives the last part.
+# Orders are numbered ASLY-1000, ASLY-1001 ... from the database id.
 FIRST_ORDER_NUMBER = 1000
 
-# Remembers the order just placed, so the next page can show it.
+# The order just placed, so the next page can show it.
 LAST_ORDER_SESSION_KEY = "last_order_id"
 
 
 def checkout(request):
-    """The checkout form, and placing the order when it is valid."""
     cart = Cart(request)
     lines = cart.items()
     if not lines:
@@ -41,7 +38,6 @@ def checkout(request):
 
 
 def order_success(request):
-    """The page right after checkout: the order number and what was in it."""
     order_id = request.session.get(LAST_ORDER_SESSION_KEY)
     if not order_id:
         return redirect("store:shop")
@@ -50,7 +46,7 @@ def order_success(request):
 
 
 def _place_order(form: CheckoutForm, lines: list[dict], money: dict) -> Order:
-    """Write the order and its lines together, then give the order its number."""
+    """Order and lines in one transaction, then the order number."""
     with transaction.atomic():
         order = Order.objects.create(
             number="",
@@ -72,7 +68,7 @@ def _place_order(form: CheckoutForm, lines: list[dict], money: dict) -> Order:
                 unit_price=line["product"].price,
                 quantity=line["quantity"],
             )
-        # The id only exists after the insert, so the number is filled in here.
+        # The id only exists after the insert.
         order.number = f"{settings.STORE_ORDER_PREFIX}-{FIRST_ORDER_NUMBER + order.id}"
         order.save(update_fields=["number"])
     return order

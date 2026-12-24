@@ -1,5 +1,3 @@
-"""The cart: adding a piece, the same size twice, and a piece that ran out."""
-
 from django.test import TestCase
 from django.urls import reverse
 

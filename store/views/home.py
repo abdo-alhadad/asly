@@ -1,5 +1,3 @@
-"""The home page: hero slider, the five category tiles, Our Collection."""
-
 from django.conf import settings
 from django.shortcuts import render
 
@@ -10,7 +8,6 @@ FEATURED_COUNT = 8
 
 
 def home(request):
-    """Hero, the category tiles and the pieces in Our Collection."""
     return render(
         request,
         "store/home.html",
@@ -24,7 +21,6 @@ def home(request):
 
 
 def _category_tiles() -> list[dict]:
-    """One tile per category, with the photo that goes on it."""
     tiles = []
     for category in Category.objects.with_product_counts().order_by("position"):
         tiles.append(
@@ -40,7 +36,7 @@ def _category_tiles() -> list[dict]:
 
 
 def _featured_products() -> list[Product]:
-    """The pieces marked featured, topped up with any others until there are eight."""
+    """Featured pieces, topped up with any others until there are eight."""
     featured = list(
         Product.objects.filter(is_featured=True).select_related("category")[:FEATURED_COUNT]
     )
@@ -52,7 +48,7 @@ def _featured_products() -> list[Product]:
 
 
 def _reassurance_strip() -> list[dict]:
-    """The four promises under Our Collection, with the shop's city filled in."""
+    """The four promises, with the shop's city filled in."""
     return [
         {
             "title_en": value["title_en"],

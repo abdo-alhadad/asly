@@ -1,9 +1,4 @@
-"""Copy that belongs to the pages rather than to the database.
-
-The hero slider, the category tiles and the reassurance strip under Our
-Collection. Every line has an English and an Arabic version: the toggle in the
-header swaps them through the data-en / data-ar attributes.
-"""
+"""Page copy: the hero slides, the category tiles, the four promises."""
 
 HERO_SLIDES = [
     {
@@ -41,7 +36,7 @@ HERO_SLIDES = [
     },
 ]
 
-# The photo on each category tile on the home page. The key is the category slug.
+# Tile photo per category slug.
 CATEGORY_TILES = {
     "clothing": "store/img/hero2.jpg",
     "denim": "store/img/products/jeans-flat-light.jpg",
@@ -50,10 +45,8 @@ CATEGORY_TILES = {
     "accessories": "store/img/products/tote-black-brown.jpg",
 }
 
-# Used for a category added in the admin that has no tile photo yet.
 CATEGORY_TILE_FALLBACK = "store/img/products/tote-black-brown.jpg"
 
-# The four promises under Our Collection.
 HOME_VALUES = [
     {
         "title_en": "Cash on delivery",

@@ -9,19 +9,15 @@ from django.utils.text import slugify
 
 
 class CategoryQuerySet(models.QuerySet):
-    """Lets a view ask for the categories with how many pieces each one holds."""
-
     def with_product_counts(self) -> "CategoryQuerySet":
         return self.annotate(product_count=models.Count("products"))
 
 
 class Category(models.Model):
-    """A shelf in the shop: Clothing, Jeans & Trousers, Sneakers, Watches, Accessories."""
-
     slug = models.SlugField(max_length=60, unique=True)
     name_en = models.CharField(max_length=80)
     name_ar = models.CharField(max_length=80)
-    # Lower numbers come first in the header, the sidebar and the home page tiles.
+    # Lower numbers come first.
     position = models.PositiveSmallIntegerField(default=0)
 
     objects = CategoryQuerySet.as_manager()
@@ -39,8 +35,6 @@ class Category(models.Model):
 
 
 class Product(models.Model):
-    """One piece for sale, with its photo, price, sizes and badge."""
-
     BADGE_CHOICES = [
         ("", "No badge"),
         ("new", "New"),
@@ -102,7 +96,6 @@ class Product(models.Model):
         return self.name_en
 
     def save(self, *args, **kwargs):
-        """Fill in the URL slug from the English name the first time it is saved."""
         if not self.slug:
             self.slug = slugify(self.name_en)[:80]
         super().save(*args, **kwargs)
@@ -112,23 +105,19 @@ class Product(models.Model):
 
     @property
     def size_list(self) -> list[str]:
-        """The sizes as a list, in the order they were typed."""
         return [size.strip() for size in self.sizes.split(",") if size.strip()]
 
     @property
     def on_sale(self) -> bool:
-        """True when there is an old price and it is higher than the current one."""
         return bool(self.compare_price and self.compare_price > self.price)
 
     @property
     def discount_percent(self) -> int:
-        """How much the price dropped, for the little "−20%" pill."""
         if not self.on_sale:
             return 0
         return int(round((1 - self.price / self.compare_price) * 100))
 
     @property
     def stars(self) -> str:
-        """The rating as filled and empty stars: ★★★★☆."""
         full_stars = int(round(float(self.rating)))
         return "★" * full_stars + "☆" * (5 - full_stars)

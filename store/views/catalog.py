@@ -1,5 +1,3 @@
-"""The collection page (filters, sorting, paging) and one product page."""
-
 from django.core.paginator import Paginator
 from django.db.models import Count, Max, Min
 from django.shortcuts import get_object_or_404, render
@@ -10,16 +8,16 @@ from ..models import Category, Product
 PRODUCTS_PER_PAGE = 12
 RELATED_COUNT = 4
 
-# Used as the top of the price slider when the catalogue has no prices yet.
+# Top of the price slider when the catalogue has no prices yet.
 DEFAULT_PRICE_CEILING = 5000
 
-# The origin checkboxes in the sidebar. The counts are added by the view.
+# The origin checkboxes; the counts are added by the view.
 ORIGIN_FILTERS = [
     {"code": "eg", "name_en": "Egyptian", "name_ar": "مصري"},
     {"code": "imported", "name_en": "Imported", "name_ar": "مستورد"},
 ]
 
-# The sort menu. `order_by` is what the pieces are sorted by.
+# The sort menu; `order_by` is what the pieces are sorted by.
 SORT_OPTIONS = [
     {
         "value": "default",
@@ -58,7 +56,6 @@ DEFAULT_SORT = "default"
 
 
 def shop(request):
-    """The collection page: the sidebar filters, sorting, and twelve pieces a page."""
     filters = ShopFilters.from_request(request)
     sort = request.GET.get("sort", DEFAULT_SORT)
 
@@ -101,7 +98,6 @@ def shop(request):
 
 
 def product_detail(request, slug):
-    """One piece, plus a few others from the same category."""
     product = get_object_or_404(Product.objects.select_related("category"), slug=slug)
     related = Product.objects.filter(category=product.category).exclude(id=product.id)[
         :RELATED_COUNT
@@ -110,7 +106,7 @@ def product_detail(request, slug):
 
 
 def _price_bounds() -> tuple[int, int]:
-    """The cheapest and the dearest price in the catalogue, for the slider's two ends."""
+    """The cheapest and dearest price, for the slider's two ends."""
     bounds = Product.objects.aggregate(lo=Min("price"), hi=Max("price"))
     lowest = int(bounds["lo"] or 0)
     highest = int(bounds["hi"] or DEFAULT_PRICE_CEILING) + 1
@@ -118,13 +114,11 @@ def _price_bounds() -> tuple[int, int]:
 
 
 def _origin_filters_with_counts() -> list[dict]:
-    """The two origin checkboxes, each with how many pieces carry that badge."""
     counts = dict(Product.objects.values_list("origin").annotate(total=Count("id")))
     return [{**row, "count": counts.get(row["code"], 0)} for row in ORIGIN_FILTERS]
 
 
 def _active_category(selected_categories: tuple[str, ...]) -> Category | None:
-    """The category to put in the toolbar title, when exactly one is ticked."""
     if len(selected_categories) != 1:
         return None
     return Category.objects.filter(slug=selected_categories[0]).first()

@@ -1,5 +1,3 @@
-"""Checkout: an order is written with its lines, and bad input is refused."""
-
 from decimal import Decimal
 
 from django.test import TestCase

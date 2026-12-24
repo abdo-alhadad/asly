@@ -15,7 +15,6 @@
   {% if lines %}
   <div class="cart-layout">
     <div class="cart-lines">
-      {# One form for the whole list: each row can change its quantity or remove itself. #}
       <form method="post" action="{% url 'store:cart_update' %}" id="cartForm">
         {% csrf_token %}
         {% for line in lines %}

@@ -1,5 +1,4 @@
 {% load humanize %}
-{# Subtotal, delivery and total: the three rows inside a <dl>. #}
 <div><dt data-en="Subtotal" data-ar="المجموع">Subtotal</dt><dd>{{ subtotal|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
 <div><dt data-en="Delivery" data-ar="التوصيل">Delivery</dt>
   <dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }} {{ STORE.currency }}{% else %}<span data-en="Free" data-ar="مجاني">Free</span>{% endif %}</dd></div>

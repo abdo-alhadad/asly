@@ -1,5 +1,3 @@
-"""The collection page: the category, price and search filters, and sorting."""
-
 from decimal import Decimal
 
 from django.test import TestCase

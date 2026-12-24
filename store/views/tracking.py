@@ -1,8 +1,4 @@
-"""Order tracking: the order number plus the mobile number it was placed with.
-
-Both are needed, so a guessed order number alone never shows someone else's
-address, and wrong guesses are capped per session.
-"""
+"""Order tracking by order number plus phone; wrong guesses are capped."""
 
 import time
 
@@ -16,7 +12,6 @@ TRACK_ATTEMPTS_SESSION_KEY = "track_attempts"
 
 
 def track(request):
-    """The tracking form, and the order it finds."""
     form = TrackForm(request.POST or None)
     order = None
     blocked = False
@@ -47,14 +42,13 @@ def track(request):
 
 
 def _find_order(number: str, phone: str) -> Order | None:
-    """The order that has both that number and that phone number, or None."""
     return (
         Order.objects.prefetch_related("items").filter(number__iexact=number, phone=phone).first()
     )
 
 
 def _recent_attempts(request) -> list[float]:
-    """The failed guesses still inside the rate-limit window."""
+    """Failed guesses still inside the rate-limit window."""
     window_seconds = settings.STORE_LOOKUP_WINDOW_MINUTES * 60
     cutoff = time.time() - window_seconds
     return [
