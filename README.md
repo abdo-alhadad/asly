@@ -23,7 +23,7 @@ pip install -r requirements.txt
 
 cp .env.example .env            # then edit it (see below)
 python manage.py migrate
-python manage.py seed           # 5 categories, 31 products, photos copied into media/
+python manage.py seed           # 5 categories, 28 products, photos copied into media/
 python manage.py createsuperuser
 python manage.py runserver
 ```
