@@ -1,4 +1,4 @@
-# ASLY
+ASLY
 
 Clothing, denim, sneakers, watches and accessories. A Django store with cash-on-delivery
 orders and an admin for the owner.

@@ -8,7 +8,7 @@ CATEGORIES = [
     {"slug": "accessories", "name_en": "Accessories", "name_ar": "إكسسوارات", "position": 5},
 ]
 
-# The two origins a piece can have: made in Egypt, or brought in.
+# Egyptian or imported.
 ORIGINS = [
     {"code": "eg", "name_en": "Egyptian", "name_ar": "مصري"},
     {"code": "imported", "name_en": "Imported", "name_ar": "مستورد"},

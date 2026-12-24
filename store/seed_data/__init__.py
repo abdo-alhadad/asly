@@ -8,7 +8,6 @@ from .fields import to_dicts
 from .sneakers import ROWS as SNEAKER_ROWS
 from .watches import ROWS as WATCH_ROWS
 
-# Every piece, in the order the seed command writes them.
 ROWS = CLOTHING_ROWS + DENIM_ROWS + SNEAKER_ROWS + WATCH_ROWS + ACCESSORY_ROWS
 
 PRODUCTS = to_dicts(ROWS)

@@ -29,7 +29,6 @@ class Cart:
         self.session.pop(SESSION_KEY, None)
         self.session.modified = True
 
-    # -- changing the cart ------------------------------------------------
     def add(self, product: Product, size: str = "", quantity: int = 1) -> None:
         key = self.make_key(product.id, size)
         already_in_cart = self.data.get(key, {}).get("qty", 0)
@@ -54,7 +53,6 @@ class Cart:
             self.data.pop(key, None)
             self._save()
 
-    # -- reading the cart -------------------------------------------------
     def __len__(self) -> int:
         return sum(line["qty"] for line in self.data.values())
 
