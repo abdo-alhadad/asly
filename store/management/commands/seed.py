@@ -16,7 +16,7 @@ SOURCE_IMAGES = Path(__file__).resolve().parents[2] / "static" / "store" / "img"
 
 
 class Command(BaseCommand):
-    help = "Create the five categories and the seventeen starting products."
+    help = "Create the five categories and the starting products."
 
     def handle(self, *args, **options):
         media_products = Path(settings.MEDIA_ROOT) / "products"

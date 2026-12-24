@@ -22,9 +22,9 @@ from .pricing import totals
 HERO_SLIDES = [
     {
         "image": "store/img/hero1.jpg",
-        "title_en": "Denim & Knit Tops",
-        "title_ar": "جينز وتوبات تريكو",
-        "text_en": "Wide-leg light wash denim with a fitted knit top. The pair that carries the whole wardrobe, made to be worn every day.",
+        "title_en": "Denim, Washed & Worn",
+        "title_ar": "جينز بغسيل فاتح",
+        "text_en": "Light-wash and rigid indigo denim, cut straight and wide. The pair that carries the whole wardrobe, made to be worn every day.",
         "text_ar": "جينز واسع بغسيل فاتح مع توب تريكو مظبوط. الطقم اللي يمشي مع كل حاجة، ومعمول للبس اليومي.",
         "cta": "shop",
         "cta_args": {},
@@ -40,9 +40,9 @@ HERO_SLIDES = [
     },
     {
         "image": "store/img/hero3.jpg",
-        "title_en": "Sneakers & Denim",
-        "title_ar": "سنيكرز وجينز",
-        "text_en": "Full-grain leather sneakers on a stitched cupsole, next to straight-leg denim in a clean mid wash. Simple, sharp, every day.",
+        "title_en": "Sneakers, Every Day",
+        "title_ar": "سنيكرز كل يوم",
+        "text_en": "Suede and mesh runners on a chunky sole, built for a full day on your feet. Simple, sharp, every day.",
         "text_ar": "سنيكرز جلد طبيعي على نعل مخيط، مع جينز مستقيم بغسيل متوسط. بسيط ونضيف كل يوم.",
         "cta": "shop",
         "cta_args": {"cat": "sneakers"},
@@ -59,7 +59,7 @@ SORTS = {
 
 
 def home(request):
-    categories = Category.objects.annotate(product_count=Count("products"))
+    categories = Category.objects.annotate(product_count=Count("products")).order_by("position")
     featured = Product.objects.filter(is_featured=True).select_related("category")[:8]
     if len(featured) < 8:
         extra = Product.objects.exclude(id__in=[p.id for p in featured])[: 8 - len(featured)]
@@ -110,7 +110,7 @@ def shop(request):
     products = products.order_by(*SORTS.get(sort, SORTS["default"]))
 
     total_products = Product.objects.count()
-    categories = Category.objects.annotate(product_count=Count("products"))
+    categories = Category.objects.annotate(product_count=Count("products")).order_by("position")
     return render(
         request,
         "store/shop.html",
@@ -267,7 +267,7 @@ def track(request):
 
 
 def about(request):
-    return render(request, "store/about.html", {"categories": Category.objects.all()})
+    return render(request, "store/about.html", {"categories": Category.objects.order_by("position")})
 
 
 def serve_media(request, path):
