@@ -32,12 +32,22 @@ class Product(models.Model):
         ("bestseller", "Bestseller"),
     ]
 
+    ORIGIN_CHOICES = [
+        ("eg", "مصري"),
+        ("imported", "مستورد"),
+    ]
+
     slug = models.SlugField(max_length=80, unique=True)
     name_en = models.CharField(max_length=120)
     name_ar = models.CharField(max_length=120)
     description_en = models.TextField(blank=True)
     description_ar = models.TextField(blank=True)
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products")
+    brand = models.CharField(max_length=60, blank=True, help_text="Label shown above the product name.")
+    origin = models.CharField(
+        max_length=10, choices=ORIGIN_CHOICES, default="imported",
+        help_text="Egyptian or imported: the badge on the card and the filter on the collection page.",
+    )
     price = models.DecimalField(max_digits=9, decimal_places=2, validators=[MinValueValidator(Decimal("0"))])
     compare_price = models.DecimalField(
         max_digits=9, decimal_places=2, null=True, blank=True,

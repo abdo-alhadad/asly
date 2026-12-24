@@ -44,4 +44,11 @@ class Command(BaseCommand):
                     product.save(update_fields=["image"])
             self.stdout.write(f"{'created' if created else 'updated'}: {product.name_en}")
 
+        wanted = {row["slug"] for row in PRODUCTS}
+        stale = Product.objects.exclude(slug__in=wanted)
+        if stale.exists():
+            removed = stale.count()
+            stale.delete()
+            self.stdout.write(f"removed {removed} products that are no longer in the catalogue")
+
         self.stdout.write(self.style.SUCCESS(f"products: {Product.objects.count()}"))

@@ -34,6 +34,18 @@
     </div>
 
     <div class="filter-group">
+      <h3 data-en="Origin" data-ar="المنشأ">Origin</h3>
+      {% for o in origin_filters %}
+      <label class="check">
+        <input type="checkbox" name="origin" value="{{ o.code }}" {% if o.code in selected_origins %}checked{% endif %}>
+        <span class="box"></span>
+        <span data-en="{{ o.name_en }}" data-ar="{{ o.name_ar }}">{{ o.name_en }}</span>
+        <span class="count">{{ o.count }}</span>
+      </label>
+      {% endfor %}
+    </div>
+
+    <div class="filter-group">
       <h3 data-en="Price range" data-ar="نطاق السعر">Price range</h3>
       <div class="range-wrap">
         <div class="range-labels">

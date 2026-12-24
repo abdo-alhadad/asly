@@ -23,13 +23,13 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("thumb", "name_en", "category", "price", "compare_price", "in_stock", "badge", "is_featured")
+    list_display = ("thumb", "name_en", "brand", "origin", "category", "price", "compare_price", "in_stock", "badge", "is_featured")
     list_editable = ("price", "in_stock", "badge", "is_featured")
-    list_filter = ("category", "in_stock", "badge", "is_featured")
-    search_fields = ("name_en", "name_ar", "description_en")
+    list_filter = ("origin", "category", "in_stock", "badge", "is_featured")
+    search_fields = ("name_en", "name_ar", "brand", "description_en")
     prepopulated_fields = {"slug": ("name_en",)}
     fieldsets = (
-        ("Name", {"fields": ("name_en", "name_ar", "slug", "category")}),
+        ("Name", {"fields": ("name_en", "name_ar", "slug", "category", "brand", "origin")}),
         ("Copy", {"fields": ("description_en", "description_ar")}),
         ("Price", {"fields": ("price", "compare_price")}),
         ("Stock and sizes", {"fields": ("sizes", "in_stock")}),

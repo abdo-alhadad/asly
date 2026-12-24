@@ -1,10 +1,12 @@
 # ASLY
 
 A clothing store in Damietta: clothing, jeans and trousers, sneakers, watches and
-accessories. Django 5, PostgreSQL, Django templates, plain CSS and JavaScript.
+accessories - Egyptian labels next to the imported ones. Django 5, PostgreSQL, Django templates, plain CSS and JavaScript.
 
 - Storefront: home with a three-slide hero, five categories, "Our Collection"
-- Collection page: category / price / availability filters, sorting, 3-across grid
+- Collection page: category / origin / price / availability filters, sorting, 3-across grid
+- Egyptian and imported: every piece carries its brand, and a badge on the card
+  says مصري (Egyptian) or مستورد (imported) - filterable from the sidebar
 - Product page: sizes, sale prices, related pieces
 - Cart in the session, cash-on-delivery checkout, order tracking by order number + phone
 - Admin at `/admin/`: catalogue, stock, photos and orders with their status
@@ -32,7 +34,7 @@ pip install -r requirements.txt
 
 cp .env.example .env            # then edit it (see below)
 python manage.py migrate
-python manage.py seed           # 5 categories, 60 products, photos copied into media/
+python manage.py seed           # 5 categories, 67 products, photos copied into media/
 python manage.py createsuperuser
 python manage.py runserver
 ```

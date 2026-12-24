@@ -22,11 +22,13 @@
 
     <div class="product-info">
       <p class="eyebrow" data-en="{{ product.category.name_en }}" data-ar="{{ product.category.name_ar }}">{{ product.category.name_en }}</p>
+      {% if product.brand %}<p class="product-brand">{{ product.brand }}</p>{% endif %}
       <h1 class="product-title" data-en="{{ product.name_en }}" data-ar="{{ product.name_ar }}">{{ product.name_en }}</h1>
       <div class="stars product-stars">
         <span class="glyphs">{{ product.stars }}</span>
         <span>({{ product.reviews }} <span data-en="reviews" data-ar="تقييم">reviews</span>)</span>
       </div>
+      <p>{% if product.origin == "eg" %}<span class="product-origin" data-en="Egyptian" data-ar="مصري">Egyptian</span>{% else %}<span class="product-origin" data-en="Imported" data-ar="مستورد">Imported</span>{% endif %}</p>
       <div class="price-row product-price">
         <span class="price">{{ product.price|floatformat:0|intcomma }} {{ STORE.currency }}</span>
         {% if product.on_sale %}

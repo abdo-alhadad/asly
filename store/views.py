@@ -50,6 +50,11 @@ HERO_SLIDES = [
     },
 ]
 
+ORIGIN_FILTERS = [
+    {"code": "eg", "name_en": "Egyptian", "name_ar": "مصري"},
+    {"code": "imported", "name_en": "Imported", "name_ar": "مستورد"},
+]
+
 SORTS = {
     "default": ("-is_featured", "name_en"),
     "price-asc": ("price", "name_en"),
@@ -97,6 +102,10 @@ def shop(request):
     if max_price is not None:
         products = products.filter(price__lte=max_price)
 
+    selected_origins = [o for o in request.GET.getlist("origin") if o]
+    if selected_origins:
+        products = products.filter(origin__in=selected_origins)
+
     in_stock_only = request.GET.get("stock") == "1"
     if in_stock_only:
         products = products.filter(in_stock=True)
@@ -112,6 +121,8 @@ def shop(request):
 
     total_products = Product.objects.count()
     categories = Category.objects.annotate(product_count=Count("products")).order_by("position")
+    origin_counts = dict(Product.objects.values_list("origin").annotate(n=Count("id")))
+    origin_filters = [{**row, "count": origin_counts.get(row["code"], 0)} for row in ORIGIN_FILTERS]
 
     paginator = Paginator(products, 12)
     page_obj = paginator.get_page(request.GET.get("page"))
@@ -132,6 +143,8 @@ def shop(request):
             "max_price": max_price,
             "price_lo": price_lo,
             "price_hi": price_hi,
+            "origin_filters": origin_filters,
+            "selected_origins": selected_origins,
             "in_stock_only": in_stock_only,
             "sort": sort,
             "query": query,
