@@ -1,4 +1,4 @@
-"""The starting catalogue: five categories, fifty-seven pieces.
+"""The starting catalogue: five categories, fifty-six pieces.
 
 Prices are Egyptian pounds. `image_file` is a file name inside
 store/static/store/img/products/ - the seed command copies it into MEDIA_ROOT
@@ -831,21 +831,6 @@ PRODUCTS = [
         "image_file": "sneaker-white-pair.jpg",
         "description_en": "Clean white court sneaker on a white rubber sole, leather upper.",
         "description_ar": "سنيكرز أبيض كلاسيك على نعل مطاط أبيض، وش جلد.",
-    },
-    {
-        "slug": "black-court-sneakers",
-        "name_en": "Black Court Sneakers",
-        "name_ar": "سنيكرز أسود كلاسيك",
-        "category": "sneakers",
-        "price": "1390.00",
-        "sizes": "40,41,42,43,44",
-        "badge": "",
-        "rating": "4.5",
-        "reviews": 12,
-        "is_featured": False,
-        "image_file": "sneaker-black-pair.jpg",
-        "description_en": "Black canvas court sneaker with a white sole, vulcanised rubber.",
-        "description_ar": "سنيكرز كانفس أسود بنعل أبيض، مطاط مفلكن.",
     },
     # ---------- watches ----------
     {

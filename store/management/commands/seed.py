@@ -37,7 +37,7 @@ class Command(BaseCommand):
             if image_file:
                 source = SOURCE_IMAGES / image_file
                 target = media_products / image_file
-                if source.exists() and not target.exists():
+                if source.exists():
                     shutil.copy2(source, target)
                 if target.exists() and not product.image:
                     product.image.name = f"products/{image_file}"

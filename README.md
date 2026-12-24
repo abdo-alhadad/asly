@@ -14,6 +14,15 @@ Everything is in Egyptian pounds and the delivery rules live in settings, not in
 
 ---
 
+## Photos ship with the repo
+
+Every image is a local file committed in `store/static/store/img/` - the three
+hero shots, the five category tiles, and one photo per product in
+`store/static/store/img/products/`. Nothing is loaded from a remote URL, so the
+store renders the same with no internet connection. `manage.py seed` copies each
+photo into `media/products/`, and from there the admin can replace any of them
+with an upload.
+
 ## Run it
 
 ```bash
@@ -23,7 +32,7 @@ pip install -r requirements.txt
 
 cp .env.example .env            # then edit it (see below)
 python manage.py migrate
-python manage.py seed           # 5 categories, 57 products, photos copied into media/
+python manage.py seed           # 5 categories, 56 products, photos copied into media/
 python manage.py createsuperuser
 python manage.py runserver
 ```
