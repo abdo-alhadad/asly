@@ -2,6 +2,7 @@
 {% load static %}
 
 {% block content %}
+{# The three-slide hero. Arrows, dots and the auto-advance live in site.js. #}
 <section class="hero">
   <div class="wrap hero-track" id="heroTrack">
     {% for slide in slides %}
@@ -12,7 +13,7 @@
       <div class="hero-copy">
         <h1 class="hero-title" data-en="{{ slide.title_en }}" data-ar="{{ slide.title_ar }}">{{ slide.title_en }}</h1>
         <p class="hero-sub" data-en="{{ slide.text_en }}" data-ar="{{ slide.text_ar }}">{{ slide.text_en }}</p>
-        <a class="btn" href="{% url 'store:shop' %}{% if slide.cta_args.cat %}?cat={{ slide.cta_args.cat }}{% endif %}" data-en="Shop Now" data-ar="اتسوّق دلوقتي">Shop Now</a>
+        <a class="btn" href="{% url 'store:shop' %}{% if slide.category %}?cat={{ slide.category }}{% endif %}" data-en="Shop Now" data-ar="اتسوّق دلوقتي">Shop Now</a>
       </div>
     </article>
     {% endfor %}
@@ -28,19 +29,16 @@
   </div>
 </section>
 
+{# The five category tiles, each with how many pieces it holds. #}
 <section class="cat-strip">
   <div class="wrap">
     <div class="cat-grid">
-      {% for cat in categories %}
-      <a class="cat-tile" href="{% url 'store:shop' %}?cat={{ cat.slug }}">
-        {% if cat.slug == 'clothing' %}<img src="{% static 'store/img/hero2.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
-        {% elif cat.slug == 'denim' %}<img src="{% static 'store/img/products/jeans-flat-light.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
-        {% elif cat.slug == 'sneakers' %}<img src="{% static 'store/img/cat-shoes.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
-        {% elif cat.slug == 'watches' %}<img src="{% static 'store/img/cat-watches.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
-        {% else %}<img src="{% static 'store/img/products/tote-black-brown.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">{% endif %}
+      {% for tile in tiles %}
+      <a class="cat-tile" href="{% url 'store:shop' %}?cat={{ tile.slug }}">
+        <img src="{% static tile.image %}" alt="{{ tile.name_en }}" loading="lazy" width="760" height="760">
         <div class="cat-label">
-          <span data-en="{{ cat.name_en }}" data-ar="{{ cat.name_ar }}">{{ cat.name_en }}</span>
-          <span>{{ cat.product_count }} <span data-en="pieces" data-ar="قطعة">pieces</span></span>
+          <span data-en="{{ tile.name_en }}" data-ar="{{ tile.name_ar }}">{{ tile.name_en }}</span>
+          <span>{{ tile.count }} <span data-en="pieces" data-ar="قطعة">pieces</span></span>
         </div>
       </a>
       {% endfor %}
@@ -48,6 +46,7 @@
   </div>
 </section>
 
+{# Our Collection: eight pieces, the featured ones first. #}
 <section class="section">
   <div class="wrap">
     <div class="section-head">
@@ -65,24 +64,15 @@
   </div>
 </section>
 
+{# The four promises: delivery, returns, sizes. #}
 <section class="values">
   <div class="wrap values-grid">
+    {% for value in values %}
     <div class="value">
-      <h4 data-en="Cash on delivery" data-ar="دفع عند الاستلام">Cash on delivery</h4>
-      <p data-en="Pay the courier when it arrives" data-ar="تدفع للمندوب لما يوصلك">Pay the courier when it arrives</p>
+      <h4 data-en="{{ value.title_en }}" data-ar="{{ value.title_ar }}">{{ value.title_en }}</h4>
+      <p data-en="{{ value.text_en }}" data-ar="{{ value.text_ar }}">{{ value.text_en }}</p>
     </div>
-    <div class="value">
-      <h4 data-en="Delivery across Egypt" data-ar="توصيل لكل مصر">Delivery across Egypt</h4>
-      <p data-en="{{ STORE.city }} in 2–3 days" data-ar="{{ STORE.city }} في ٢–٣ أيام">{{ STORE.city }} in 2–3 days</p>
-    </div>
-    <div class="value">
-      <h4 data-en="14-day returns" data-ar="استرجاع ١٤ يوم">14-day returns</h4>
-      <p data-en="Unworn, with the tag on" data-ar="بشرط ما اتلبستش والتاج موجود">Unworn, with the tag on</p>
-    </div>
-    <div class="value">
-      <h4 data-en="Sizes XS – XXL" data-ar="مقاسات XS – XXL">Sizes XS – XXL</h4>
-      <p data-en="Shoes 40 – 45" data-ar="أحذية ٤٠ – ٤٥">Shoes 40 – 45</p>
-    </div>
+    {% endfor %}
   </div>
 </section>
 {% endblock %}

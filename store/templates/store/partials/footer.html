@@ -1,0 +1,57 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">{{ STORE.name }}</div>
+        <p data-en="Clothing, denim, sneakers, watches and accessories — picked piece by piece and delivered from {{ STORE.city }} to anywhere in Egypt." data-ar="هدوم وجينز وسنيكرز وساعات وإكسسوارات — مختارة حتة حتة وبتتوصّل من {{ STORE.city }} لأي مكان في مصر.">Clothing, denim, sneakers, watches and accessories — picked piece by piece and delivered from {{ STORE.city }} to anywhere in Egypt.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v5h4v-5h3l1-4h-4V8Z"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M15 4v9.5a4.5 4.5 0 1 1-4.5-4.5"/><path d="M15 4c.6 2.4 2.2 3.8 4.5 4"/></svg></a>
+          <a href="https://wa.me/{{ STORE.phone_intl|cut:'+' }}" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-3.9A8 8 0 1 1 20 12Z"/><path d="M9 9.5c.4 2 1.9 3.6 4 4.2"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Quick links" data-ar="روابط سريعة">Quick links</h4>
+        <ul>
+          <li><a href="{% url 'store:home' %}" data-en="Home" data-ar="الرئيسية">Home</a></li>
+          <li><a href="{% url 'store:shop' %}" data-en="Shop" data-ar="المتجر">Shop</a></li>
+          <li><a href="{% url 'store:about' %}" data-en="About Us" data-ar="مين إحنا">About Us</a></li>
+          <li><a href="{% url 'store:about' %}#contact" data-en="Contact" data-ar="اتصل بنا">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Categories" data-ar="الأقسام">Categories</h4>
+        <ul>
+          <li><a href="{% url 'store:shop' %}?cat=clothing" data-en="Clothing" data-ar="ملابس">Clothing</a></li>
+          <li><a href="{% url 'store:shop' %}?cat=denim" data-en="Jeans &amp; Trousers" data-ar="جينز وبناطيل">Jeans &amp; Trousers</a></li>
+          <li><a href="{% url 'store:shop' %}?cat=sneakers" data-en="Sneakers" data-ar="سنيكرز">Sneakers</a></li>
+          <li><a href="{% url 'store:shop' %}?cat=watches" data-en="Watches" data-ar="ساعات">Watches</a></li>
+          <li><a href="{% url 'store:shop' %}?cat=accessories" data-en="Accessories" data-ar="إكسسوارات">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Customer service" data-ar="خدمة العملاء">Customer service</h4>
+        <ul>
+          <li><a href="{% url 'store:about' %}#shipping" data-en="Shipping" data-ar="الشحن">Shipping</a></li>
+          <li><a href="{% url 'store:about' %}#returns" data-en="Returns" data-ar="الاسترجاع">Returns</a></li>
+          <li><a href="{% url 'store:about' %}#sizes" data-en="Size Guide" data-ar="دليل المقاسات">Size Guide</a></li>
+          <li><a href="{% url 'store:track' %}" data-en="Order Tracking" data-ar="تتبّع الأوردر">Order Tracking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col" id="contact">
+        <h4 data-en="Contact" data-ar="التواصل">Contact</h4>
+        <address>
+          <a href="tel:{{ STORE.phone }}">{{ STORE.owner }}</a>
+          <a href="tel:{{ STORE.phone }}">{{ STORE.phone }}</a>
+          <a href="https://wa.me/{{ STORE.phone_intl|cut:'+' }}" data-en="WhatsApp us" data-ar="كلّمنا واتساب">WhatsApp us</a>
+          <span data-en="{{ STORE.city }}, {{ STORE.country }}" data-ar="دمياط، مصر">{{ STORE.city }}, {{ STORE.country }}</span>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {% now "Y" %} {{ STORE.name }} — <span data-en="{{ STORE.city }}, {{ STORE.country }}" data-ar="دمياط، مصر">{{ STORE.city }}, {{ STORE.country }}</span></span>
+      <span data-en="Cash on delivery · Delivery across Egypt" data-ar="دفع عند الاستلام · توصيل لكل مصر">Cash on delivery · Delivery across Egypt</span>
+    </div>
+  </div>
+</footer>

@@ -1,5 +1,4 @@
 {% extends "store/base.html" %}
-{% load static %}
 
 {% block title %}Our Collection — {{ STORE.name }}{% endblock %}
 
@@ -15,66 +14,9 @@
   </div>
 </section>
 
+{# One form for the whole page: the sidebar, the sort menu and the pager all submit it. #}
 <form method="get" action="{% url 'store:shop' %}" class="wrap shop-layout" id="filtersForm">
-  <aside class="filters" id="filtersPanel">
-    <button class="icon-btn filters-close" id="filtersClose" type="button" aria-label="Close filters">
-      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-
-    <div class="filter-group">
-      <h3 data-en="Category" data-ar="القسم">Category</h3>
-      {% for cat in categories %}
-      <label class="check">
-        <input type="checkbox" name="cat" value="{{ cat.slug }}" {% if cat.slug in selected_categories %}checked{% endif %}>
-        <span class="box"></span>
-        <span data-en="{{ cat.name_en }}" data-ar="{{ cat.name_ar }}">{{ cat.name_en }}</span>
-        <span class="count">{{ cat.product_count }}</span>
-      </label>
-      {% endfor %}
-    </div>
-
-    <div class="filter-group">
-      <h3 data-en="Origin" data-ar="المنشأ">Origin</h3>
-      {% for o in origin_filters %}
-      <label class="check">
-        <input type="checkbox" name="origin" value="{{ o.code }}" {% if o.code in selected_origins %}checked{% endif %}>
-        <span class="box"></span>
-        <span data-en="{{ o.name_en }}" data-ar="{{ o.name_ar }}">{{ o.name_en }}</span>
-        <span class="count">{{ o.count }}</span>
-      </label>
-      {% endfor %}
-    </div>
-
-    <div class="filter-group">
-      <h3 data-en="Price range" data-ar="نطاق السعر">Price range</h3>
-      <div class="range-wrap">
-        <div class="range-labels">
-          <output id="minOut">{{ min_price|default:price_lo|floatformat:0 }} {{ STORE.currency }}</output>
-          <output id="maxOut">{{ max_price|default:price_hi|floatformat:0 }} {{ STORE.currency }}</output>
-        </div>
-        <div class="range">
-          <span class="range-fill" id="rangeFill"></span>
-          <input type="range" id="minPrice" name="min" min="{{ price_lo }}" max="{{ price_hi }}" step="50"
-                 value="{{ min_price|default:price_lo|floatformat:0 }}" aria-label="Minimum price">
-          <input type="range" id="maxPrice" name="max" min="{{ price_lo }}" max="{{ price_hi }}" step="50"
-                 value="{{ max_price|default:price_hi|floatformat:0 }}" aria-label="Maximum price">
-        </div>
-      </div>
-    </div>
-
-    <div class="filter-group">
-      <h3 data-en="Availability" data-ar="المتاح">Availability</h3>
-      <label class="check">
-        <input type="checkbox" name="stock" value="1" {% if in_stock_only %}checked{% endif %}>
-        <span class="box"></span>
-        <span data-en="In stock only" data-ar="المتاح بس">In stock only</span>
-      </label>
-    </div>
-
-    {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
-
-    <a href="{% url 'store:shop' %}" class="clear-filters" data-en="Clear all filters" data-ar="امسح كل الفلاتر">Clear all filters</a>
-  </aside>
+  {% include "store/partials/shop_filters.html" %}
 
   <section class="shop-main">
     <div class="toolbar">
@@ -89,11 +31,9 @@
       <label class="sort">
         <span data-en="Sort" data-ar="ترتيب">Sort</span>
         <select name="sort" id="sortSelect">
-          <option value="default" {% if sort == 'default' %}selected{% endif %} data-en="Default" data-ar="افتراضي">Default</option>
-          <option value="price-asc" {% if sort == 'price-asc' %}selected{% endif %} data-en="Price: low to high" data-ar="السعر: من الأقل">Price: low to high</option>
-          <option value="price-desc" {% if sort == 'price-desc' %}selected{% endif %} data-en="Price: high to low" data-ar="السعر: من الأعلى">Price: high to low</option>
-          <option value="rating" {% if sort == 'rating' %}selected{% endif %} data-en="Top rated" data-ar="الأعلى تقييمًا">Top rated</option>
-          <option value="new" {% if sort == 'new' %}selected{% endif %} data-en="Newest" data-ar="الأحدث">Newest</option>
+          {% for option in sort_options %}
+          <option value="{{ option.value }}" {% if sort == option.value %}selected{% endif %} data-en="{{ option.label_en }}" data-ar="{{ option.label_ar }}">{{ option.label_en }}</option>
+          {% endfor %}
         </select>
       </label>
     </div>
@@ -109,23 +49,7 @@
       {% endfor %}
     </div>
 
-    {% if page_obj.paginator.num_pages > 1 %}
-    <nav class="pager" aria-label="Pages">
-      {% if page_obj.has_previous %}
-        <a class="pager__link" href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Previous">&#8249;</a>
-      {% endif %}
-      {% for num in page_obj.paginator.page_range %}
-        {% if num == page_obj.number %}
-          <span class="pager__link is-active">{{ num }}</span>
-        {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
-          <a class="pager__link" href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ num }}">{{ num }}</a>
-        {% endif %}
-      {% endfor %}
-      {% if page_obj.has_next %}
-        <a class="pager__link" href="?{{ querystring }}{% if querystring %}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Next">&#8250;</a>
-      {% endif %}
-    </nav>
-    {% endif %}
+    {% include "store/partials/pagination.html" %}
   </section>
 </form>
 {% endblock %}

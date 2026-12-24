@@ -1,5 +1,5 @@
 {% extends "store/base.html" %}
-{% load static humanize %}
+{% load humanize %}
 
 {% block title %}Your cart — {{ STORE.name }}{% endblock %}
 
@@ -15,6 +15,7 @@
   {% if lines %}
   <div class="cart-layout">
     <div class="cart-lines">
+      {# One form for the whole list: each row can change its quantity or remove itself. #}
       <form method="post" action="{% url 'store:cart_update' %}" id="cartForm">
         {% csrf_token %}
         {% for line in lines %}
@@ -50,10 +51,7 @@
     <aside class="cart-summary">
       <h2 data-en="Order summary" data-ar="ملخص الأوردر">Order summary</h2>
       <dl>
-        <div><dt data-en="Subtotal" data-ar="المجموع">Subtotal</dt><dd>{{ subtotal|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
-        <div><dt data-en="Delivery" data-ar="التوصيل">Delivery</dt>
-          <dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }} {{ STORE.currency }}{% else %}<span data-en="Free" data-ar="مجاني">Free</span>{% endif %}</dd></div>
-        <div class="summary-total"><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+        {% include "store/partials/price_rows.html" %}
       </dl>
       {% if away_from_free_shipping %}
       <p class="summary-note" data-en="Add {{ away_from_free_shipping|floatformat:0 }} EGP for free delivery." data-ar="زوّد {{ away_from_free_shipping|floatformat:0 }} جنيه وتوصيلك يبقى مجاني.">Add {{ away_from_free_shipping|floatformat:0 }} EGP for free delivery.</p>

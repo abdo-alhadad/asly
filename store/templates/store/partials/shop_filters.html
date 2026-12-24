@@ -1,0 +1,60 @@
+{# The collection page sidebar. Every box belongs to #filtersForm, which the view reads from the query string. #}
+<aside class="filters" id="filtersPanel">
+  <button class="icon-btn filters-close" id="filtersClose" type="button" aria-label="Close filters">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+
+  <div class="filter-group">
+    <h3 data-en="Category" data-ar="القسم">Category</h3>
+    {% for cat in categories %}
+    <label class="check">
+      <input type="checkbox" name="cat" value="{{ cat.slug }}" {% if cat.slug in selected_categories %}checked{% endif %}>
+      <span class="box"></span>
+      <span data-en="{{ cat.name_en }}" data-ar="{{ cat.name_ar }}">{{ cat.name_en }}</span>
+      <span class="count">{{ cat.product_count }}</span>
+    </label>
+    {% endfor %}
+  </div>
+
+  <div class="filter-group">
+    <h3 data-en="Origin" data-ar="المنشأ">Origin</h3>
+    {% for origin in origin_filters %}
+    <label class="check">
+      <input type="checkbox" name="origin" value="{{ origin.code }}" {% if origin.code in selected_origins %}checked{% endif %}>
+      <span class="box"></span>
+      <span data-en="{{ origin.name_en }}" data-ar="{{ origin.name_ar }}">{{ origin.name_en }}</span>
+      <span class="count">{{ origin.count }}</span>
+    </label>
+    {% endfor %}
+  </div>
+
+  <div class="filter-group">
+    <h3 data-en="Price range" data-ar="نطاق السعر">Price range</h3>
+    <div class="range-wrap">
+      <div class="range-labels">
+        <output id="minOut">{{ min_price|default:price_lo|floatformat:0 }} {{ STORE.currency }}</output>
+        <output id="maxOut">{{ max_price|default:price_hi|floatformat:0 }} {{ STORE.currency }}</output>
+      </div>
+      <div class="range">
+        <span class="range-fill" id="rangeFill"></span>
+        <input type="range" id="minPrice" name="min" min="{{ price_lo }}" max="{{ price_hi }}" step="50"
+               value="{{ min_price|default:price_lo|floatformat:0 }}" aria-label="Minimum price">
+        <input type="range" id="maxPrice" name="max" min="{{ price_lo }}" max="{{ price_hi }}" step="50"
+               value="{{ max_price|default:price_hi|floatformat:0 }}" aria-label="Maximum price">
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-group">
+    <h3 data-en="Availability" data-ar="المتاح">Availability</h3>
+    <label class="check">
+      <input type="checkbox" name="stock" value="1" {% if in_stock_only %}checked{% endif %}>
+      <span class="box"></span>
+      <span data-en="In stock only" data-ar="المتاح بس">In stock only</span>
+    </label>
+  </div>
+
+  {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+
+  <a href="{% url 'store:shop' %}" class="clear-filters" data-en="Clear all filters" data-ar="امسح كل الفلاتر">Clear all filters</a>
+</aside>

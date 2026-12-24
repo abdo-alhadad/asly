@@ -1,0 +1,11 @@
+{% load humanize %}
+{# The lines of one order: used on the tracking page and the "order placed" page. #}
+<ul class="order-items">
+  {% for item in order.items.all %}
+  <li>
+    <span class="summary-name">{{ item.name }}</span>
+    <span class="summary-meta">{{ item.size }} × {{ item.quantity }}</span>
+    <span class="summary-amount">{{ item.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+  </li>
+  {% endfor %}
+</ul>

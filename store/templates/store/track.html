@@ -19,16 +19,8 @@
       <div class="flash flash--error">{{ form.non_field_errors.0 }}</div>
     {% endif %}
     <div class="track-fields">
-      <div class="field">
-        <label for="{{ form.number.id_for_label }}" data-en="Order number" data-ar="رقم الأوردر">Order number</label>
-        {{ form.number }}
-        {% if form.number.errors %}<p class="field-error">{{ form.number.errors.0 }}</p>{% endif %}
-      </div>
-      <div class="field">
-        <label for="{{ form.phone.id_for_label }}" data-en="Mobile number" data-ar="رقم الموبايل">Mobile number</label>
-        {{ form.phone }}
-        {% if form.phone.errors %}<p class="field-error">{{ form.phone.errors.0 }}</p>{% endif %}
-      </div>
+      {% include "store/partials/form_field.html" with field=form.number label_en="Order number" label_ar="رقم الأوردر" %}
+      {% include "store/partials/form_field.html" with field=form.phone label_en="Mobile number" label_ar="رقم الموبايل" %}
       <button class="btn" type="submit" data-en="Find my order" data-ar="دوّر على الأوردر">Find my order</button>
     </div>
   </form>
@@ -43,6 +35,7 @@
       <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
     </div>
 
+    {# The four steps, with everything up to the current one marked as done. #}
     <ol class="steps">
       {% for step in order.STATUS_CHOICES|slice:":4" %}
         <li class="{% if forloop.counter0 <= order.status_index %}is-done{% endif %}">
@@ -52,15 +45,7 @@
       {% endfor %}
     </ol>
 
-    <ul class="order-items">
-      {% for item in order.items.all %}
-      <li>
-        <span class="summary-name">{{ item.name }}</span>
-        <span class="summary-meta">{{ item.size }} × {{ item.quantity }}</span>
-        <span class="summary-amount">{{ item.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</span>
-      </li>
-      {% endfor %}
-    </ul>
+    {% include "store/partials/order_items.html" with order=order %}
 
     <dl class="order-totals">
       <div><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ order.total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>

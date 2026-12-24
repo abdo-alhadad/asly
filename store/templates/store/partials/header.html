@@ -1,0 +1,25 @@
+<header class="site-header" id="header">
+  <div class="wrap header-inner">
+    <button class="icon-btn burger" id="burger" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a class="logo" href="{% url 'store:home' %}">{{ STORE.name }}</a>
+    <nav class="nav">
+      <a href="{% url 'store:home' %}" class="{% if request.resolver_match.url_name == 'home' %}is-active{% endif %}" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="{% url 'store:shop' %}" class="{% if request.resolver_match.url_name == 'shop' %}is-active{% endif %}" data-en="Fashion Store" data-ar="المتجر">Fashion Store</a>
+      <a href="{% url 'store:shop' %}?cat=sneakers" data-en="Shoes" data-ar="أحذية">Shoes</a>
+      <a href="{% url 'store:shop' %}?cat=watches" data-en="Watch" data-ar="ساعات">Watch</a>
+      <a href="{% url 'store:shop' %}?cat=accessories" data-en="Accessories" data-ar="إكسسوارات">Accessories</a>
+    </nav>
+    <div class="header-tools">
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language">العربية</button>
+      <a class="icon-btn" href="{% url 'store:shop' %}" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </a>
+      <a class="icon-btn" href="{% url 'store:cart' %}" aria-label="Cart">
+        <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5.5a3 3 0 0 1 6 0V7"/></svg>
+        <span class="cart-count" id="cartCount">{{ cart_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>

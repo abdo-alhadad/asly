@@ -1,4 +1,5 @@
 """Root URLs: the storefront, the admin, uploaded photos, health check."""
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin

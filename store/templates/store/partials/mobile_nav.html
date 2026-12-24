@@ -1,0 +1,12 @@
+<nav class="mobile-nav" id="mobileNav">
+  <button class="icon-btn close" id="mobileNavClose" aria-label="Close">
+    <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <a href="{% url 'store:home' %}" data-en="Home" data-ar="الرئيسية">Home</a>
+  <a href="{% url 'store:shop' %}" data-en="Fashion Store" data-ar="المتجر">Fashion Store</a>
+  <a href="{% url 'store:shop' %}?cat=denim" data-en="Jeans &amp; Trousers" data-ar="جينز وبناطيل">Jeans &amp; Trousers</a>
+  <a href="{% url 'store:shop' %}?cat=sneakers" data-en="Sneakers" data-ar="سنيكرز">Sneakers</a>
+  <a href="{% url 'store:shop' %}?cat=watches" data-en="Watches" data-ar="ساعات">Watches</a>
+  <a href="{% url 'store:shop' %}?cat=accessories" data-en="Accessories" data-ar="إكسسوارات">Accessories</a>
+  <a href="{% url 'store:track' %}" data-en="Track an order" data-ar="تتبّع أوردر">Track an order</a>
+</nav>

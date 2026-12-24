@@ -1,0 +1,6 @@
+{# One labelled input. Used by the checkout and the tracking form. #}
+<div class="field">
+  <label for="{{ field.id_for_label }}" data-en="{{ label_en }}" data-ar="{{ label_ar }}">{{ label_en }}</label>
+  {{ field }}
+  {% if field.errors %}<p class="field-error">{{ field.errors.0 }}</p>{% endif %}
+</div>

@@ -1,12 +1,24 @@
-"""Forms: checkout and order tracking."""
+"""The two forms the shop needs: checkout, and order tracking."""
+
 import re
 
 from django import forms
 
-PHONE_RE = re.compile(r"^0?1[0-9]{9}$")
+# An Egyptian mobile number: 11 digits starting 01, or the same with a leading 0 dropped.
+EGYPTIAN_MOBILE = re.compile(r"^0?1[0-9]{9}$")
+
+
+def clean_phone_number(value: str) -> str:
+    """Drop the spaces and dashes people type, and check the number looks Egyptian."""
+    phone = value.strip().replace(" ", "").replace("-", "")
+    if not EGYPTIAN_MOBILE.match(phone):
+        raise forms.ValidationError("Enter an Egyptian mobile number, like 01019018111.")
+    return phone
 
 
 class CheckoutForm(forms.Form):
+    """Name, mobile, city and address: everything the courier needs."""
+
     customer_name = forms.CharField(
         max_length=120,
         label="Full name",
@@ -15,7 +27,9 @@ class CheckoutForm(forms.Form):
     phone = forms.CharField(
         max_length=20,
         label="Mobile number",
-        widget=forms.TextInput(attrs={"placeholder": "01xxxxxxxxx", "inputmode": "tel", "autocomplete": "tel"}),
+        widget=forms.TextInput(
+            attrs={"placeholder": "01xxxxxxxxx", "inputmode": "tel", "autocomplete": "tel"}
+        ),
     )
     city = forms.CharField(
         max_length=80,
@@ -24,7 +38,9 @@ class CheckoutForm(forms.Form):
     )
     address = forms.CharField(
         label="Address",
-        widget=forms.Textarea(attrs={"rows": 3, "placeholder": "Street, building, floor, landmark"}),
+        widget=forms.Textarea(
+            attrs={"rows": 3, "placeholder": "Street, building, floor, landmark"}
+        ),
     )
     notes = forms.CharField(
         required=False,
@@ -33,13 +49,12 @@ class CheckoutForm(forms.Form):
     )
 
     def clean_phone(self):
-        phone = self.cleaned_data["phone"].strip().replace(" ", "").replace("-", "")
-        if not PHONE_RE.match(phone):
-            raise forms.ValidationError("Enter an Egyptian mobile number, like 01019018111.")
-        return phone
+        return clean_phone_number(self.cleaned_data["phone"])
 
 
 class TrackForm(forms.Form):
+    """The order number plus the mobile number it was placed with."""
+
     number = forms.CharField(
         max_length=20,
         label="Order number",
@@ -55,4 +70,5 @@ class TrackForm(forms.Form):
         return self.cleaned_data["number"].strip().upper()
 
     def clean_phone(self):
+        # Not validated as strictly as at checkout: older orders may hold a shorter number.
         return self.cleaned_data["phone"].strip().replace(" ", "").replace("-", "")

@@ -84,19 +84,26 @@ rule is needed; `MEDIA_ROOT` just has to be a folder that survives restarts.
 ## Layout
 
 ```
-config/                 settings, urls, wsgi/asgi
+config/                    settings (split by topic), urls, wsgi/asgi
 store/
-├── models.py           Category · Product · Order · OrderItem
-├── views.py            storefront, filters, cart, checkout, tracking
-├── cart.py             the session cart
-├── pricing.py          subtotal, delivery, total
-├── forms.py            checkout + tracking forms
-├── admin.py            the owner's screens
-├── seed_data.py        the starting catalogue
+├── models/                Category · Product · Order · OrderItem
+├── views/                 one file per part of the shop
+├── filters.py             the collection page filters
+├── cart.py                the session cart
+├── pricing.py             subtotal, delivery, total
+├── forms.py               checkout + tracking forms
+├── content.py             the home page copy (hero, tiles, promises)
+├── admin.py               the owner's screens
+├── seed_data/             the starting catalogue, one file per category
 ├── management/commands/seed.py
-├── templates/store/    pages and partials
-└── static/store/       css, js, fonts, seed photos
+├── templates/store/       pages, plus partials/ for the repeated pieces
+├── static/store/          css, js, fonts, product photos
+└── tests/                 one file per part of the shop
 ```
+
+Code is formatted with black and isort; both settings are in `pyproject.toml`
+(`black . && isort .`). For a file-by-file map, in Arabic, see
+[STRUCTURE.md](STRUCTURE.md).
 
 ## Tests
 
@@ -148,3 +155,8 @@ DATABASE_URL=postgresql://user:password@ep-xxxx.eu-central-1.aws.neon.tech/asly?
 - **التتبّع:** رقم الأوردر + رقم الموبايل اللي طلبت بيه، مع حد لمحاولات التخمين.
 - **الأدمن:** المنتجات والصور والمخزون والأوردرات وحالتها.
 - **العربي:** زر اللغة في الهيدر بيحوّل الصفحة كلها RTL بالنصوص العربية.
+
+### تقرا الكود
+
+شوف ملف [`STRUCTURE.md`](STRUCTURE.md): فيه شجرة المشروع، وكل فولدر وملف بيعمل إيه،
+وترتيب تقرا بيه الكود من الأول.
