@@ -1,4 +1,4 @@
-"""The starting catalogue: five categories, fifty-eight pieces.
+"""The starting catalogue: five categories, fifty-seven pieces.
 
 Prices are Egyptian pounds. `image_file` is a file name inside
 store/static/store/img/products/ - the seed command copies it into MEDIA_ROOT
@@ -301,21 +301,6 @@ PRODUCTS = [
         "image_file": "blazer-white.jpg",
         "description_en": "Unlined white blazer in cotton twill, soft shoulder, single button.",
         "description_ar": "بليزر أبيض بدون بطانة من قطن تويل، كتف ناعم، زرار واحد.",
-    },
-    {
-        "slug": "black-hoodie",
-        "name_en": "Black Hoodie",
-        "name_ar": "هودي أسود",
-        "category": "clothing",
-        "price": "980.00",
-        "sizes": "S,M,L,XL",
-        "badge": "bestseller",
-        "rating": "4.8",
-        "reviews": 38,
-        "is_featured": False,
-        "image_file": "hoodie-black-2.jpg",
-        "description_en": "Heavy fleece hoodie, double-layer hood, kangaroo pocket.",
-        "description_ar": "هودي فليس تقيل، كابوتة بطبقتين، جيب قدام.",
     },
     {
         "slug": "black-wool-coat",
