@@ -510,3 +510,10 @@ body[dir="rtl"] .hero-nav.next{transform:translateY(-50%) scaleX(-1)}
   .track-fields{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,1fr);row-gap:14px}
 }
+
+/* collection pagination */
+.pager{display:flex;justify-content:center;align-items:center;gap:8px;margin:44px 0 8px}
+.pager__link{min-width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#e4ded3);font-size:13px;letter-spacing:.06em;color:inherit;text-decoration:none;background:#fff;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.pager__link:hover{border-color:#111;color:#111}
+.pager__link.is-active{background:#111;border-color:#111;color:#fff}
+@media(max-width:640px){.pager{gap:6px;margin:30px 0 4px}.pager__link{min-width:34px;height:34px;font-size:12px}}

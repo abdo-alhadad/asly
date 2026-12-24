@@ -7,6 +7,7 @@ from decimal import Decimal, InvalidOperation
 from django.conf import settings
 from django.contrib import messages
 from django.db import transaction
+from django.core.paginator import Paginator
 from django.db.models import Count, Max, Min, Q
 from django.http import FileResponse, Http404, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
@@ -33,8 +34,8 @@ HERO_SLIDES = [
         "image": "store/img/hero2.jpg",
         "title_en": "Coats & Layers",
         "title_ar": "بالطوات وطبقات",
-        "text_en": "Camel wool overcoats, leather jackets and heavy knits for the cold weeks in Damietta. Cut clean, built to last more than one winter.",
-        "text_ar": "بالطوات صوف كاميل وجاكيتات جلد وتريكو تقيل لأسابيع البرد في دمياط. قصة نضيفة وتعيش أكتر من شتا.",
+        "text_en": "Black wool overcoats, trench coats and heavy knits for the cold weeks in Damietta. Cut clean, built to last more than one winter.",
+        "text_ar": "بالطوات صوف سودا وترنشات وتريكو تقيل لأسابيع البرد في دمياط. قصة نضيفة وتعيش أكتر من شتا.",
         "cta": "shop",
         "cta_args": {"cat": "clothing"},
     },
@@ -42,8 +43,8 @@ HERO_SLIDES = [
         "image": "store/img/hero3.jpg",
         "title_en": "Sneakers, Every Day",
         "title_ar": "سنيكرز كل يوم",
-        "text_en": "Suede and mesh runners on a chunky sole, built for a full day on your feet. Simple, sharp, every day.",
-        "text_ar": "سنيكرز جلد طبيعي على نعل مخيط، مع جينز مستقيم بغسيل متوسط. بسيط ونضيف كل يوم.",
+        "text_en": "Navy suede low tops and grey knit runners on a white sole, built for a full day on your feet. Simple, sharp, every day.",
+        "text_ar": "سنيكرز شمواه كحلي وتريكو رمادي على نعل أبيض. بسيط ونضيف كل يوم.",
         "cta": "shop",
         "cta_args": {"cat": "sneakers"},
     },
@@ -111,11 +112,20 @@ def shop(request):
 
     total_products = Product.objects.count()
     categories = Category.objects.annotate(product_count=Count("products")).order_by("position")
+
+    paginator = Paginator(products, 12)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    params = request.GET.copy()
+    params.pop("page", None)
+    querystring = params.urlencode()
+
     return render(
         request,
         "store/shop.html",
         {
-            "products": products,
+            "products": page_obj.object_list,
+            "page_obj": page_obj,
+            "querystring": querystring,
             "categories": categories,
             "selected_categories": selected,
             "min_price": min_price,
@@ -126,7 +136,7 @@ def shop(request):
             "sort": sort,
             "query": query,
             "total_products": total_products,
-            "result_count": products.count(),
+            "result_count": paginator.count,
             "active_category": categories.filter(slug=selected[0]).first() if len(selected) == 1 else None,
         },
     )

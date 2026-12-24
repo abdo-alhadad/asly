@@ -34,7 +34,7 @@
       {% for cat in categories %}
       <a class="cat-tile" href="{% url 'store:shop' %}?cat={{ cat.slug }}">
         {% if cat.slug == 'clothing' %}<img src="{% static 'store/img/hero2.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
-        {% elif cat.slug == 'denim' %}<img src="{% static 'store/img/products/jeans-wide.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
+        {% elif cat.slug == 'denim' %}<img src="{% static 'store/img/products/jeans-flat-light.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
         {% elif cat.slug == 'sneakers' %}<img src="{% static 'store/img/cat-shoes.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
         {% elif cat.slug == 'watches' %}<img src="{% static 'store/img/cat-watches.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">
         {% else %}<img src="{% static 'store/img/products/tote-canvas.jpg' %}" alt="{{ cat.name_en }}" loading="lazy" width="760" height="760">{% endif %}
