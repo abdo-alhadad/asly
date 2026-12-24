@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+{% load humanize %}
+
+{% block title %}Order {{ order.number }} — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="wrap order-page">
+  <div class="order-card">
+    <p class="eyebrow" data-en="Order placed" data-ar="الأوردر اتسجل">Order placed</p>
+    <h1 class="order-number">{{ order.number }}</h1>
+    <p class="order-lead" data-en="Thank you, {{ order.customer_name }}. We have your order and will call {{ order.phone }} to confirm before shipping." data-ar="شكرًا {{ order.customer_name }}. الأوردر وصلنا وهنكلّمك على {{ order.phone }} قبل الشحن.">Thank you, {{ order.customer_name }}. We have your order and will call {{ order.phone }} to confirm before shipping.</p>
+
+    <ul class="order-items">
+      {% for item in order.items.all %}
+      <li>
+        <span class="summary-name">{{ item.name }}</span>
+        <span class="summary-meta">{{ item.size }} × {{ item.quantity }}</span>
+        <span class="summary-amount">{{ item.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <dl class="order-totals">
+      <div><dt data-en="Subtotal" data-ar="المجموع">Subtotal</dt><dd>{{ order.subtotal|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+      <div><dt data-en="Delivery" data-ar="التوصيل">Delivery</dt><dd>{% if order.shipping %}{{ order.shipping|floatformat:0|intcomma }} {{ STORE.currency }}{% else %}<span data-en="Free" data-ar="مجاني">Free</span>{% endif %}</dd></div>
+      <div class="summary-total"><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ order.total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+    </dl>
+
+    <div class="order-next">
+      <p data-en="Keep your order number and the mobile number you ordered with — you need both to track it." data-ar="احفظ رقم الأوردر والرقم اللي طلبت بيه — محتاج الاتنين عشان تتبّع الأوردر.">Keep your order number and the mobile number you ordered with — you need both to track it.</p>
+      <div class="order-actions">
+        <a class="btn" href="{% url 'store:track' %}?number={{ order.number }}" data-en="Track this order" data-ar="تتبّع الأوردر ده">Track this order</a>
+        <a class="btn btn-ghost" href="{% url 'store:shop' %}" data-en="Continue shopping" data-ar="كمّل تسوّق">Continue shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

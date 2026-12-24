@@ -1,0 +1,73 @@
+{% extends "store/base.html" %}
+{% load humanize %}
+
+{% block title %}Track your order — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="wrap track-page">
+  <div class="page-head cart-head">
+    <h1 class="page-title" data-en="Track Your Order" data-ar="تتبّع أوردرك">Track Your Order</h1>
+    <p class="section-sub" data-en="Order number + the mobile number you ordered with" data-ar="رقم الأوردر + الرقم اللي طلبت بيه">Order number + the mobile number you ordered with</p>
+  </div>
+
+  <form method="post" class="track-form" novalidate>
+    {% csrf_token %}
+    {% if blocked %}
+      <div class="flash flash--error" data-en="Too many tries. Wait a few minutes and try again." data-ar="محاولات كتير. استنى شوية وجرّب تاني.">Too many tries. Wait a few minutes and try again.</div>
+    {% endif %}
+    {% if form.non_field_errors %}
+      <div class="flash flash--error">{{ form.non_field_errors.0 }}</div>
+    {% endif %}
+    <div class="track-fields">
+      <div class="field">
+        <label for="{{ form.number.id_for_label }}" data-en="Order number" data-ar="رقم الأوردر">Order number</label>
+        {{ form.number }}
+        {% if form.number.errors %}<p class="field-error">{{ form.number.errors.0 }}</p>{% endif %}
+      </div>
+      <div class="field">
+        <label for="{{ form.phone.id_for_label }}" data-en="Mobile number" data-ar="رقم الموبايل">Mobile number</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}<p class="field-error">{{ form.phone.errors.0 }}</p>{% endif %}
+      </div>
+      <button class="btn" type="submit" data-en="Find my order" data-ar="دوّر على الأوردر">Find my order</button>
+    </div>
+  </form>
+
+  {% if order %}
+  <div class="order-card track-result">
+    <div class="track-head">
+      <div>
+        <p class="eyebrow" data-en="Order" data-ar="أوردر">Order</p>
+        <h2 class="order-number">{{ order.number }}</h2>
+      </div>
+      <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
+    </div>
+
+    <ol class="steps">
+      {% for step in order.STATUS_CHOICES|slice:":4" %}
+        <li class="{% if forloop.counter0 <= order.status_index %}is-done{% endif %}">
+          <span class="step-dot"></span>
+          <span class="step-label" data-en="{{ step.1 }}" data-ar="{% if step.0 == 'new' %}اتسجل{% elif step.0 == 'confirmed' %}اتأكد{% elif step.0 == 'shipped' %}اتشحن{% else %}اتسلّم{% endif %}">{{ step.1 }}</span>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <ul class="order-items">
+      {% for item in order.items.all %}
+      <li>
+        <span class="summary-name">{{ item.name }}</span>
+        <span class="summary-meta">{{ item.size }} × {{ item.quantity }}</span>
+        <span class="summary-amount">{{ item.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <dl class="order-totals">
+      <div><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ order.total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+      <div><dt data-en="Placed" data-ar="اتسجل">Placed</dt><dd>{{ order.created_at|date:"j M Y, H:i" }}</dd></div>
+      <div><dt data-en="Delivering to" data-ar="بيتوصّل لـ">Delivering to</dt><dd>{{ order.city }} — {{ order.address }}</dd></div>
+    </dl>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

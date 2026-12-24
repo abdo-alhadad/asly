@@ -1,0 +1,78 @@
+{% extends "store/base.html" %}
+{% load static humanize %}
+
+{% block title %}Checkout — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="wrap checkout-page">
+  <div class="page-head cart-head">
+    <h1 class="page-title" data-en="Checkout" data-ar="إتمام الأوردر">Checkout</h1>
+    <p class="section-sub" data-en="Cash on delivery — no card needed" data-ar="دفع عند الاستلام — مش محتاج كارت">Cash on delivery — no card needed</p>
+  </div>
+
+  <div class="checkout-layout">
+    <form method="post" class="checkout-form" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="flash flash--error">{{ form.non_field_errors.0 }}</div>
+      {% endif %}
+
+      <div class="field">
+        <label for="{{ form.customer_name.id_for_label }}" data-en="Full name" data-ar="الاسم بالكامل">Full name</label>
+        {{ form.customer_name }}
+        {% if form.customer_name.errors %}<p class="field-error">{{ form.customer_name.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.phone.id_for_label }}" data-en="Mobile number" data-ar="رقم الموبايل">Mobile number</label>
+        {{ form.phone }}
+        {% if form.phone.errors %}<p class="field-error">{{ form.phone.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.city.id_for_label }}" data-en="City / governorate" data-ar="المدينة / المحافظة">City / governorate</label>
+        {{ form.city }}
+        {% if form.city.errors %}<p class="field-error">{{ form.city.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.address.id_for_label }}" data-en="Address" data-ar="العنوان">Address</label>
+        {{ form.address }}
+        {% if form.address.errors %}<p class="field-error">{{ form.address.errors.0 }}</p>{% endif %}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.notes.id_for_label }}" data-en="Notes (optional)" data-ar="ملاحظات (اختياري)">Notes (optional)</label>
+        {{ form.notes }}
+      </div>
+
+      <div class="pay-note">
+        <strong data-en="Cash on delivery" data-ar="دفع عند الاستلام">Cash on delivery</strong>
+        <span data-en="You pay the courier when the order arrives. Nothing is charged now." data-ar="بتدفع للمندوب لما الأوردر يوصلك. مش هتدفع حاجة دلوقتي.">You pay the courier when the order arrives. Nothing is charged now.</span>
+      </div>
+
+      <button class="btn checkout-btn" type="submit" data-en="Place order" data-ar="أكّد الأوردر">Place order</button>
+    </form>
+
+    <aside class="cart-summary checkout-summary">
+      <h2 data-en="Your order" data-ar="أوردرك">Your order</h2>
+      <ul class="summary-lines">
+        {% for line in lines %}
+        <li>
+          <span class="summary-name" data-en="{{ line.product.name_en }}" data-ar="{{ line.product.name_ar }}">{{ line.product.name_en }}</span>
+          <span class="summary-meta">{{ line.size|default:"One size" }} × {{ line.quantity }}</span>
+          <span class="summary-amount">{{ line.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <dl>
+        <div><dt data-en="Subtotal" data-ar="المجموع">Subtotal</dt><dd>{{ subtotal|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+        <div><dt data-en="Delivery" data-ar="التوصيل">Delivery</dt>
+          <dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }} {{ STORE.currency }}{% else %}<span data-en="Free" data-ar="مجاني">Free</span>{% endif %}</dd></div>
+        <div class="summary-total"><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+      </dl>
+      <p class="summary-note" data-en="We call or message the number above to confirm before shipping." data-ar="بنتصل أو بنبعت رسالة على الرقم اللي فوق قبل الشحن.">We call or message the number above to confirm before shipping.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

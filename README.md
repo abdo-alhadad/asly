@@ -1,0 +1,139 @@
+# ASLY
+
+A clothing store in Damietta: clothing, jeans and trousers, sneakers, watches and
+accessories. Django 5, PostgreSQL, Django templates, plain CSS and JavaScript.
+
+- Storefront: home with a three-slide hero, five categories, "Our Collection"
+- Collection page: category / price / availability filters, sorting, 3-across grid
+- Product page: sizes, sale prices, related pieces
+- Cart in the session, cash-on-delivery checkout, order tracking by order number + phone
+- Admin at `/admin/`: catalogue, stock, photos and orders with their status
+- Arabic mode: the toggle in the header flips the whole layout RTL with Arabic copy
+
+Everything is in Egyptian pounds and the delivery rules live in settings, not in code.
+
+---
+
+## Run it
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+
+cp .env.example .env            # then edit it (see below)
+python manage.py migrate
+python manage.py seed           # 5 categories, 17 products, photos copied into media/
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Store: http://127.0.0.1:8000/ · Admin: http://127.0.0.1:8000/admin/
+
+## The database
+
+**PostgreSQL, nothing else.** There is no SQLite fallback in this project.
+
+Neon (free, no card): create a project, copy the connection string, put it in `.env`:
+
+```
+DATABASE_URL=postgresql://user:password@ep-xxxx.eu-central-1.aws.neon.tech/asly?sslmode=require
+```
+
+Any other PostgreSQL works the same way, either as `DATABASE_URL` or as the separate
+`POSTGRES_*` values in `.env.example`. `.env` is git-ignored; `.env.example` is the
+template and holds no real secrets.
+
+## Going live
+
+```bash
+python manage.py collectstatic --noinput   # whitenoise serves them from STATIC_ROOT
+python manage.py migrate
+gunicorn config.wsgi:application           # any WSGI host
+```
+
+Set `DJANGO_DEBUG=0`, a real `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` and
+`DJANGO_CSRF_TRUSTED_ORIGINS` in the environment. Uploaded product photos are served
+by the app itself (`/media/<path>` → `store.views.serve_media`), so no extra web-server
+rule is needed; `MEDIA_ROOT` just has to be a folder that survives restarts.
+
+## Orders
+
+1. Customer adds pieces to the cart (session based, no account needed).
+2. Checkout asks for name, mobile, city and address. Nothing is charged: it is cash on
+   delivery, and the price rules are the ones in `store/pricing.py` (delivery is free
+   over `STORE_FREE_SHIPPING_FROM`).
+3. Placing the order writes an `Order` plus its `OrderItem` rows inside one transaction
+   and gives it a number like `ASLY-1001`.
+4. The owner sees it in `/admin/store/order/`, changes the status there
+   (new → confirmed → shipped → delivered), and the customer sees the same status on
+   `/track/` with the order number **and** the mobile number it was placed with.
+   Wrong guesses are rate limited per session.
+
+## Layout
+
+```
+config/                 settings, urls, wsgi/asgi
+store/
+├── models.py           Category · Product · Order · OrderItem
+├── views.py            storefront, filters, cart, checkout, tracking
+├── cart.py             the session cart
+├── pricing.py          subtotal, delivery, total
+├── forms.py            checkout + tracking forms
+├── admin.py            the owner's screens
+├── seed_data.py        the starting catalogue
+├── management/commands/seed.py
+├── templates/store/    pages and partials
+└── static/store/       css, js, fonts, seed photos
+```
+
+## Tests
+
+```bash
+python manage.py test
+```
+
+The suite covers the cart, the price rules, checkout writing an order, tracking with the
+right and wrong phone number, and the shop filters. It needs a PostgreSQL database the
+same as the app (`DATABASE_URL`), and creates a separate test database from it.
+
+---
+
+## بالعربي
+
+متجر هدوم في دمياط: ملابس، جينز وبناطيل، سنيكرز، ساعات، وإكسسوارات. Django 5 وقاعدة
+بيانات PostgreSQL، والواجهة HTML وCSS وJavaScript عاديين.
+
+### التشغيل
+
+```bash
+python -m venv venv
+venv\Scripts\activate          # على ويندوز
+pip install -r requirements.txt
+copy .env.example .env         # وبعدين عدّل القيم
+python manage.py migrate
+python manage.py seed
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+المتجر على http://127.0.0.1:8000/ والأدمن على http://127.0.0.1:8000/admin/
+
+### قاعدة البيانات
+
+PostgreSQL بس، مفيش SQLite خالص في المشروع. من Neon (مجاني ومش محتاج كارت) هات رابط
+الاتصال وحطه في `.env`:
+
+```
+DATABASE_URL=postgresql://user:password@ep-xxxx.eu-central-1.aws.neon.tech/asly?sslmode=require
+```
+
+### إيه اللي في المتجر؟
+
+- **الرئيسية:** هيرو بثلاث شرائح، خمس أقسام، وقسم «مجموعتنا» بمنتجات مختارة.
+- **المجموعة:** فلترة بالقسم والسعر والمتاح، وترتيب بالسعر أو التقييم أو الأحدث.
+- **المنتج:** مقاسات، سعر قديم مشطوب، ومنتجات من نفس القسم.
+- **السلة والأوردر:** سلة في السيشن، دفع عند الاستلام، ورقم أوردر زي `ASLY-1001`.
+- **التتبّع:** رقم الأوردر + رقم الموبايل اللي طلبت بيه، مع حد لمحاولات التخمين.
+- **الأدمن:** المنتجات والصور والمخزون والأوردرات وحالتها.
+- **العربي:** زر اللغة في الهيدر بيحوّل الصفحة كلها RTL بالنصوص العربية.

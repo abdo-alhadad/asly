@@ -1,0 +1,73 @@
+{% extends "store/base.html" %}
+{% load static humanize %}
+
+{% block title %}Your cart — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="wrap cart-page">
+  <div class="page-head cart-head">
+    <h1 class="page-title" data-en="Your Cart" data-ar="السلة">Your Cart</h1>
+    <p class="section-sub">
+      <span data-en="{{ lines|length }} items" data-ar="{{ lines|length }} قطعة">{{ lines|length }} items</span>
+    </p>
+  </div>
+
+  {% if lines %}
+  <div class="cart-layout">
+    <div class="cart-lines">
+      <form method="post" action="{% url 'store:cart_update' %}" id="cartForm">
+        {% csrf_token %}
+        {% for line in lines %}
+        <div class="cart-line">
+          <a class="cart-thumb" href="{{ line.product.get_absolute_url }}">
+            {% if line.product.image %}<img src="{{ line.product.image.url }}" alt="{{ line.product.name_en }}" width="200" height="250">{% endif %}
+          </a>
+          <div class="cart-line-body">
+            <h3><a href="{{ line.product.get_absolute_url }}" data-en="{{ line.product.name_en }}" data-ar="{{ line.product.name_ar }}">{{ line.product.name_en }}</a></h3>
+            <p class="cart-meta">
+              <span data-en="Size" data-ar="المقاس">Size</span>: {{ line.size|default:"One size" }}
+              {% if not line.product.in_stock %} · <span class="cart-warn" data-en="now out of stock" data-ar="خلص من المخزن">now out of stock</span>{% endif %}
+            </p>
+            <div class="cart-price">{{ line.product.price|floatformat:0|intcomma }} {{ STORE.currency }}</div>
+          </div>
+          <div class="cart-qty">
+            <label class="sr-only" for="qty-{{ forloop.counter }}">Quantity</label>
+            <input id="qty-{{ forloop.counter }}" type="number" name="qty-{{ line.key }}" value="{{ line.quantity }}" min="0" max="20" step="1">
+          </div>
+          <div class="cart-line-total">{{ line.line_total|floatformat:0|intcomma }} {{ STORE.currency }}</div>
+          <button class="cart-remove" type="submit" formaction="{% url 'store:cart_remove' %}" name="key" value="{{ line.key }}" aria-label="Remove">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+        {% endfor %}
+        <div class="cart-actions">
+          <a class="btn btn-ghost" href="{% url 'store:shop' %}" data-en="Continue shopping" data-ar="كمّل تسوّق">Continue shopping</a>
+          <button class="btn" type="submit" data-en="Update cart" data-ar="حدّث السلة">Update cart</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="cart-summary">
+      <h2 data-en="Order summary" data-ar="ملخص الأوردر">Order summary</h2>
+      <dl>
+        <div><dt data-en="Subtotal" data-ar="المجموع">Subtotal</dt><dd>{{ subtotal|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+        <div><dt data-en="Delivery" data-ar="التوصيل">Delivery</dt>
+          <dd>{% if shipping %}{{ shipping|floatformat:0|intcomma }} {{ STORE.currency }}{% else %}<span data-en="Free" data-ar="مجاني">Free</span>{% endif %}</dd></div>
+        <div class="summary-total"><dt data-en="Total" data-ar="الإجمالي">Total</dt><dd>{{ total|floatformat:0|intcomma }} {{ STORE.currency }}</dd></div>
+      </dl>
+      {% if away_from_free_shipping %}
+      <p class="summary-note" data-en="Add {{ away_from_free_shipping|floatformat:0 }} EGP for free delivery." data-ar="زوّد {{ away_from_free_shipping|floatformat:0 }} جنيه وتوصيلك يبقى مجاني.">Add {{ away_from_free_shipping|floatformat:0 }} EGP for free delivery.</p>
+      {% endif %}
+      <a class="btn checkout-btn" href="{% url 'store:checkout' %}" data-en="Checkout" data-ar="إتمام الأوردر">Checkout</a>
+      <p class="summary-note" data-en="Cash on delivery · Delivery across Egypt" data-ar="دفع عند الاستلام · توصيل لكل مصر">Cash on delivery · Delivery across Egypt</p>
+    </aside>
+  </div>
+  {% else %}
+  <div class="empty-state cart-empty">
+    <h3 data-en="Your cart is empty" data-ar="السلة فاضية">Your cart is empty</h3>
+    <p data-en="Start with the collection — denim, knits, sneakers and watches." data-ar="ابدأ من المجموعة — جينز وتريكو وسنيكرز وساعات.">Start with the collection — denim, knits, sneakers and watches.</p>
+    <a class="btn" href="{% url 'store:shop' %}" data-en="Shop the collection" data-ar="اتفرج على المجموعة">Shop the collection</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

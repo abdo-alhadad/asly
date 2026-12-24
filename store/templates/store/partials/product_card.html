@@ -1,0 +1,38 @@
+{% load static humanize %}
+<article class="card">
+  <div class="card-media">
+    {% if product.badge == "new" %}<span class="badge badge--new" data-en="New" data-ar="جديد">New</span>
+    {% elif product.badge == "sale" %}<span class="badge badge--sale" data-en="Sale" data-ar="خصم">Sale</span>
+    {% elif product.badge == "bestseller" %}<span class="badge" data-en="Bestseller" data-ar="الأكثر مبيعًا">Bestseller</span>{% endif %}
+    <button class="wish" type="button" aria-label="Save" data-wish><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg></button>
+    <a href="{{ product.get_absolute_url }}">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name_en }}" loading="lazy" width="800" height="1000">
+      {% else %}
+        <img src="{% static 'store/img/placeholder.svg' %}" alt="{{ product.name_en }}" loading="lazy" width="800" height="1000">
+      {% endif %}
+    </a>
+  </div>
+  <div class="card-body">
+    <div class="stars"><span class="glyphs">{{ product.stars }}</span><span>({{ product.reviews }})</span></div>
+    <h3 class="card-name"><a href="{{ product.get_absolute_url }}" data-en="{{ product.name_en }}" data-ar="{{ product.name_ar }}">{{ product.name_en }}</a></h3>
+    <div class="price-row">
+      <span class="price">{{ product.price|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+      {% if product.on_sale %}<span class="price-was">{{ product.compare_price|floatformat:0|intcomma }} {{ STORE.currency }}</span>{% endif %}
+    </div>
+    <div class="sizes">
+      {% for size in product.size_list|slice:":5" %}<span class="size-chip">{{ size }}</span>{% endfor %}
+    </div>
+    {% if product.in_stock %}
+      <form method="post" action="{% url 'store:cart_add' %}">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="size" value="{{ product.size_list.0|default:'' }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn-add" type="submit" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+      </form>
+    {% else %}
+      <button class="btn-add" disabled data-en="Out of stock" data-ar="خلص من المخزن">Out of stock</button>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,54 @@
+{% extends "store/base.html" %}
+
+{% block title %}About {{ STORE.name }} — {{ STORE.city }}{% endblock %}
+
+{% block content %}
+<section class="wrap about-page">
+  <div class="page-head cart-head">
+    <p class="eyebrow" data-en="Since 2026" data-ar="من ٢٠٢٦">Since 2026</p>
+    <h1 class="page-title" data-en="About {{ STORE.name }}" data-ar="عن {{ STORE.name }}">About {{ STORE.name }}</h1>
+    <p class="section-sub" data-en="A clothing store in {{ STORE.city }}, run by {{ STORE.owner }}" data-ar="متجر هدوم في {{ STORE.city }}، صاحبه {{ STORE.owner }}">A clothing store in {{ STORE.city }}, run by {{ STORE.owner }}</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-copy">
+      <p data-en="{{ STORE.name }} started with a simple idea: clothes that are actually worn. Denim that holds its shape, knit tops that survive a hundred washes, sneakers you can walk in all day — picked one piece at a time, not by the pallet." data-ar="{{ STORE.name }} بدأ بفكرة بسيطة: هدوم بتتلبس فعلًا. جينز محافظ على قياسه، توبات تريكو تعيش مية غسلة، وسنيكرز تمشي بيها اليوم كله — مختارة حتة حتة، مش بالجملة.">{{ STORE.name }} started with a simple idea: clothes that are actually worn. Denim that holds its shape, knit tops that survive a hundred washes, sneakers you can walk in all day — picked one piece at a time, not by the pallet.</p>
+      <p data-en="Everything ships from {{ STORE.city }}. You pay cash when it arrives, so nothing is charged before you hold it in your hands." data-ar="كل حاجة بتتشحن من {{ STORE.city }}. بتدفع كاش لما يوصلك، فمفيش حاجة بتتخصم قبل ما تشوفها في إيدك.">Everything ships from {{ STORE.city }}. You pay cash when it arrives, so nothing is charged before you hold it in your hands.</p>
+
+      <h2 id="shipping" data-en="Shipping" data-ar="الشحن">Shipping</h2>
+      <p data-en="Delivery across Egypt. {{ STORE.city }} in 2–3 days, other governorates in 3–5. Delivery is {{ STORE.shipping_fee }} EGP and free on orders over {{ STORE.free_shipping_from }} EGP." data-ar="توصيل لكل مصر. {{ STORE.city }} في ٢–٣ أيام، وباقي المحافظات ٣–٥ أيام. التوصيل {{ STORE.shipping_fee }} جنيه ومجاني للأوردرات فوق {{ STORE.free_shipping_from }} جنيه.">Delivery across Egypt. {{ STORE.city }} in 2–3 days, other governorates in 3–5. Delivery is {{ STORE.shipping_fee }} EGP and free on orders over {{ STORE.free_shipping_from }} EGP.</p>
+
+      <h2 id="returns" data-en="Returns" data-ar="الاسترجاع">Returns</h2>
+      <p data-en="14 days from delivery, unworn and with the tag still on. Call or message the number below and we arrange the pickup." data-ar="١٤ يوم من الاستلام، بشرط ما اتلبستش والتاج موجود. كلّم أو ابعت رسالة على الرقم اللي تحت وإحنا نرتّب الاستلام.">14 days from delivery, unworn and with the tag still on. Call or message the number below and we arrange the pickup.</p>
+
+      <h2 id="sizes" data-en="Size guide" data-ar="دليل المقاسات">Size guide</h2>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th data-en="Size" data-ar="المقاس">Size</th>
+            <th data-en="Chest (cm)" data-ar="الصدر (سم)">Chest (cm)</th>
+            <th data-en="Waist (cm)" data-ar="الوسط (سم)">Waist (cm)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>XS</td><td>86–90</td><td>70–74</td></tr>
+          <tr><td>S</td><td>90–96</td><td>74–80</td></tr>
+          <tr><td>M</td><td>96–102</td><td>80–86</td></tr>
+          <tr><td>L</td><td>102–108</td><td>86–92</td></tr>
+          <tr><td>XL</td><td>108–114</td><td>92–98</td></tr>
+          <tr><td>XXL</td><td>114–120</td><td>98–104</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="about-card" id="contact">
+      <h2 data-en="Contact" data-ar="التواصل">Contact</h2>
+      <p class="about-owner">{{ STORE.owner }}</p>
+      <a href="tel:{{ STORE.phone }}">{{ STORE.phone }}</a>
+      <a href="https://wa.me/{{ STORE.phone_intl|cut:'+' }}" data-en="WhatsApp" data-ar="واتساب">WhatsApp</a>
+      <p>{{ STORE.city }}, {{ STORE.country }}</p>
+      <p class="about-hours" data-en="Open Saturday to Thursday, 11:00 – 21:00." data-ar="مفتوح من السبت للخميس، ١١ الصبح لـ ٩ بالليل.">Open Saturday to Thursday, 11:00 – 21:00.</p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

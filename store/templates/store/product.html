@@ -1,0 +1,87 @@
+{% extends "store/base.html" %}
+{% load static humanize %}
+
+{% block title %}{{ product.name_en }} — {{ STORE.name }}{% endblock %}
+
+{% block content %}
+<section class="wrap product-page">
+  <p class="crumbs product-crumbs">
+    <a href="{% url 'store:home' %}" data-en="Home" data-ar="الرئيسية">Home</a><span>/</span>
+    <a href="{% url 'store:shop' %}" data-en="Shop" data-ar="المتجر">Shop</a><span>/</span>
+    <a href="{% url 'store:shop' %}?cat={{ product.category.slug }}" data-en="{{ product.category.name_en }}" data-ar="{{ product.category.name_ar }}">{{ product.category.name_en }}</a>
+  </p>
+
+  <div class="product-grid">
+    <div class="product-media">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name_en }}" width="800" height="1000">
+      {% else %}
+        <img src="{% static 'store/img/placeholder.svg' %}" alt="{{ product.name_en }}" width="800" height="1000">
+      {% endif %}
+    </div>
+
+    <div class="product-info">
+      <p class="eyebrow" data-en="{{ product.category.name_en }}" data-ar="{{ product.category.name_ar }}">{{ product.category.name_en }}</p>
+      <h1 class="product-title" data-en="{{ product.name_en }}" data-ar="{{ product.name_ar }}">{{ product.name_en }}</h1>
+      <div class="stars product-stars">
+        <span class="glyphs">{{ product.stars }}</span>
+        <span>({{ product.reviews }} <span data-en="reviews" data-ar="تقييم">reviews</span>)</span>
+      </div>
+      <div class="price-row product-price">
+        <span class="price">{{ product.price|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+        {% if product.on_sale %}
+          <span class="price-was">{{ product.compare_price|floatformat:0|intcomma }} {{ STORE.currency }}</span>
+          <span class="save-pill">−{{ product.discount_percent }}%</span>
+        {% endif %}
+      </div>
+
+      <p class="product-desc" data-en="{{ product.description_en }}" data-ar="{{ product.description_ar }}">{{ product.description_en }}</p>
+
+      {% if product.in_stock %}
+      <form method="post" action="{% url 'store:cart_add' %}" class="product-form">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" value="{{ product.id }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <div class="size-block">
+          <div class="size-head">
+            <span data-en="Size" data-ar="المقاس">Size</span>
+            <a href="{% url 'store:about' %}#sizes" class="size-guide" data-en="Size guide" data-ar="دليل المقاسات">Size guide</a>
+          </div>
+          <div class="size-options">
+            {% for size in product.size_list %}
+            <label class="size-option">
+              <input type="radio" name="size" value="{{ size }}" {% if forloop.first %}checked{% endif %}>
+              <span>{{ size }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn product-add" type="submit" data-en="Add to cart" data-ar="أضف للسلة">Add to cart</button>
+          <button class="btn btn-ghost product-buy" type="submit" name="buy_now" value="1" data-en="Buy now" data-ar="اشتري دلوقتي">Buy now</button>
+        </div>
+      </form>
+      {% else %}
+      <p class="out-of-stock" data-en="This piece is out of stock right now." data-ar="القطعة دي خلصت من المخزن حاليًا.">This piece is out of stock right now.</p>
+      {% endif %}
+
+      <ul class="product-facts">
+        <li data-en="Cash on delivery — pay the courier when it arrives." data-ar="دفع عند الاستلام — تدفع للمندوب لما يوصلك.">Cash on delivery — pay the courier when it arrives.</li>
+        <li data-en="Free delivery on orders over {{ STORE.free_shipping_from }} EGP." data-ar="توصيل مجاني للأوردرات فوق {{ STORE.free_shipping_from }} جنيه.">Free delivery on orders over {{ STORE.free_shipping_from }} EGP.</li>
+        <li data-en="14-day returns, unworn and with the tag on." data-ar="استرجاع خلال ١٤ يوم، بشرط ما اتلبستش والتاج موجود.">14-day returns, unworn and with the tag on.</li>
+      </ul>
+    </div>
+  </div>
+
+  {% if related %}
+  <div class="section related">
+    <div class="section-head">
+      <h2 class="section-title" data-en="You may also like" data-ar="ممكن يعجبك كمان">You may also like</h2>
+    </div>
+    <div class="grid-products">
+      {% for item in related %}{% include "store/partials/product_card.html" with product=item %}{% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
