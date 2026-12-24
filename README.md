@@ -121,8 +121,8 @@ python manage.py runserver
 
 ### قاعدة البيانات
 
-PostgreSQL بس، مفيش SQLite خالص في المشروع. من Neon (مجاني ومش محتاج كارت) هات رابط
-الاتصال وحطه في `.env`:
+المشروع شغال على بوستجريس (PostgreSQL) بس، ومفيش سكوليت (SQLite) خالص في أي حاجة.
+من Neon (مجاني ومش محتاج كارت) هات رابط الاتصال وحطه في ملف `.env`:
 
 ```
 DATABASE_URL=postgresql://user:password@ep-xxxx.eu-central-1.aws.neon.tech/asly?sslmode=require
