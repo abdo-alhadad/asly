@@ -1,4 +1,4 @@
-"""The starting catalogue: five categories, fifty-six pieces.
+"""The starting catalogue: five categories, fifty-four pieces.
 
 Prices are Egyptian pounds. `image_file` is a file name inside
 store/static/store/img/products/ - the seed command copies it into MEDIA_ROOT
@@ -576,21 +576,6 @@ PRODUCTS = [
         "description_ar": "علبة ستيل مصنفرة على سلسلة نفس المعدن، تاريخ، مقاومة للمية ٥٠ متر.",
     },
     {
-        "slug": "gold-mesh-watch",
-        "name_en": "Gold Mesh Watch",
-        "name_ar": "ساعة ذهبي مش",
-        "category": "watches",
-        "price": "2950.00",
-        "sizes": "One size",
-        "badge": "",
-        "rating": "4.6",
-        "reviews": 17,
-        "is_featured": False,
-        "image_file": "watch-gold-mesh.jpg",
-        "description_en": "Gold-tone case on a fine mesh strap, thin hands, dress watch.",
-        "description_ar": "علبة لون دهبي على سير مش ناعم، عقارب رفيعة، ساعة مناسبات.",
-    },
-    {
         "slug": "black-leather-watch",
         "name_en": "Black Leather Watch",
         "name_ar": "ساعة جلد أسود",
@@ -818,9 +803,9 @@ PRODUCTS = [
     },
     # ---------- sneakers ----------
     {
-        "slug": "white-court-sneakers",
-        "name_en": "White Court Sneakers",
-        "name_ar": "سنيكرز أبيض كلاسيك",
+        "slug": "knit-runner-sneakers",
+        "name_en": "Knit Runner Sneakers",
+        "name_ar": "سنيكرز تريكو",
         "category": "sneakers",
         "price": "1390.00",
         "sizes": "40,41,42,43,44",
@@ -829,24 +814,8 @@ PRODUCTS = [
         "reviews": 26,
         "is_featured": False,
         "image_file": "sneaker-white-pair.jpg",
-        "description_en": "Clean white court sneaker on a white rubber sole, leather upper.",
-        "description_ar": "سنيكرز أبيض كلاسيك على نعل مطاط أبيض، وش جلد.",
-    },
-    # ---------- watches ----------
-    {
-        "slug": "black-strap-watch",
-        "name_en": "Black Strap Watch",
-        "name_ar": "ساعة بسير أسود",
-        "category": "watches",
-        "price": "2250.00",
-        "sizes": "One size",
-        "badge": "",
-        "rating": "4.6",
-        "reviews": 14,
-        "is_featured": False,
-        "image_file": "watch-black-strap.jpg",
-        "description_en": "Steel case on a black leather strap, plain dial, everyday wear.",
-        "description_ar": "علبة ستيل على سير جلد أسود، وش سادة، للبس اليومي.",
+        "description_en": "Grey knit runner on a soft ribbed sole, light enough for a long day walking.",
+        "description_ar": "سنيكرز تريكو رمادي على نعل مضلع طري، خفيف ليوم مشي طويل.",
     },
     # ---------- accessories ----------
     {
